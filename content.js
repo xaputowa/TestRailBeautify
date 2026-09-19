@@ -1,0 +1,1 @@
+console.log("🚀 TestRailBeautify успешно активирован на этой странице!");
