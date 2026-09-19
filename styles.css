@@ -1,0 +1,53 @@
+/* ==========================================================================
+   TestRailBeautify — Стили оптимизации интерфейса (Separated Steps)
+   ========================================================================== */
+
+/* 1. АВТО-ВЫСОТА И УДАЛЕНИЕ ВНУТРЕННИХ СКРОЛЛОВ
+   ========================================================================== */
+
+/* Полный сброс фиксированной высоты и скроллбаров во всех ячейках и дочерних блоках */
+td.step-content,
+td.step-content *,
+td.step-content.hidden-vertical,
+td.step-content.hidden-vertical * {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+}
+
+/* Удаление визуального шума: внутренних рамок, теней и бэкграунда у имитаторов textarea */
+div.markdown.content.like-textarea,
+.step-content div.like-textarea,
+.hidden-vertical div.like-textarea {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* 2. ОТСТУПЫ И РАЗДЕЛИТЕЛЬНЫЕ ЛИНИИ МЕЖДУ ШАГАМИ
+   ========================================================================== */
+
+/* Вертикальное выравнивание контента по верхнему краю и добавление внутренних отступов */
+td.step-content,
+td.step-content.hidden-vertical {
+    position: relative !important;
+    padding-top: 16px !important;
+    padding-bottom: 20px !important; 
+    vertical-align: top !important;
+}
+
+/* Отрисовка аккуратной горизонтальной линии-разделителя под каждой ячейкой шага */
+td.step-content::after,
+td.step-content.hidden-vertical::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 1px !important;
+    background-color: #3e3e3e !important;
+}
