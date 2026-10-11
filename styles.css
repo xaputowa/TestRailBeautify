@@ -2,7 +2,7 @@
    TestRailBeautify — Стили оптимизации интерфейса (Separated Steps)
    ========================================================================= */
 
-/* 1. АВТО-ВЫСОТА И УДАЛЕНИЕ ВНУТРЕННИХ СКРОЛЛОВ
+/* 1. АВТО-ВЫСОТА И УДАЛЕНИЕ ВНУТРЕННИХ СКРОЛЛОВ (ПРОСМОТР)
    ========================================================================= */
 
 /* Полный сброс фиксированной высоты и скроллбаров в ячейках шагов и текстовых блоках */
@@ -39,9 +39,7 @@ td.step-content.hidden-vertical {
     padding-bottom: 16px !important; 
     vertical-align: top !important;
     
-    /* Идеальная замена рамки: рисует внутреннюю линию строго в 1px по верхнему краю ячейки.
-       Цвет #3e3e3e подходит для темной темы. Для светлой темы TestRail (как на скрине) 
-       лучше использовать более мягкий серый цвет, например #d0d0d0 или #e0e0e0. */
+    /* Идеальная замена рамки: рисует внутреннюю линию строго в 1px по верхнему краю ячейки. */
     box-shadow: inset 0 1px 0 0 #d0d0d0 !important; 
 }
 
@@ -64,4 +62,42 @@ td.step-content.hidden-vertical::after {
     border: none !important;
     border-top: none !important;
     border-bottom: none !important;
+}
+
+/* 3. РЕЖИМ РЕДАКТИРОВАНИЯ: АВТО-ВЫСОТА И ОФОРМЛЕНИЕ ПОЛЕЙ ВВОДА
+   ========================================================================= */
+
+/* Снимаем ограничения по высоте с родительских контейнеров-оберток */
+div.textarea-resizable,
+.textarea-resizable {
+    height: auto !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+
+/* Настраиваем поля ввода (textarea), убираем скроллы и возвращаем рамки */
+textarea.textarea-with-grippie,
+textarea.form-control,
+#stepsTable textarea,
+textarea[id^="stepExpected-"],
+textarea[id^="stepContent-"] {
+    height: auto !important;
+    min-height: 140px !important;     /* Базовая высота пустого поля */
+    max-height: none !important;      /* Безлимитный рост вниз */
+    field-sizing: content !important; /* Автовысота под текст (современный стандарт) */
+    resize: vertical !important;      /* Возможность ручного изменения высоты */
+    overflow: visible !important;
+    overflow-y: visible !important;
+    
+    /* Аккуратная рамка со всех сторон для светлых/темных тем */
+    border: 1px solid #d0d0d0 !important; 
+    border-radius: 4px !important;
+    
+    /* Нижний отступ защищает встроенные иконки картинок/таблиц от наплыва текста */
+    padding: 8px 8px 32px 8px !important; 
+}
+
+/* Скрываем стандартный элемент grippie для ручного растягивания */
+div.textarea-grippie {
+    display: none !important;
 }
