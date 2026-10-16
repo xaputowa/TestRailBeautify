@@ -101,3 +101,25 @@ textarea[id^="stepContent-"] {
 div.textarea-grippie {
     display: none !important;
 }
+/* 4. ОПИСАНИЕ ГРУПП И СЕКЦИЙ (АВТО-ВЫСОТА И УДАЛЕНИЕ СКРОЛЛОВ)
+   ========================================================================= */
+
+/* Убираем ограничения по высоте и внутренние скроллбары у контейнеров описания */
+#groups div.scroll-auto,
+#groupContainer div.scroll-auto,
+div[id^="sectionDesc-"].scroll-auto,
+div.scroll-auto {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+}
+
+/* Гарантируем, что внутренний блок с разметкой markdown тоже будет расти естественно */
+#groups div.scroll-auto-inner,
+#groupContainer div.scroll-auto-inner,
+div.scroll-auto-inner.markdown {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
