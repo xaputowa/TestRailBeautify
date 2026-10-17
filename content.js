@@ -1,59 +1,75 @@
-console.log("🚀 TestRailBeautify успешно активирован на этой странице!");
-// 1. Функция для названий кейсов (уже проверенная рабочая логика)
-function injectCaseTooltips() {
-    const caseLinks = document.querySelectorAll('a[href*="/cases/view/"], a[href*="/tests/view/"]');
-    caseLinks.forEach(link => {
-        const text = link.textContent.trim();
-        if (text && !link.hasAttribute('title')) {
-            link.setAttribute('title', text);
-        }
-    });
-}
+/* ==========================================================================
+   TestRailBeautify — Динамический трекер подсказок для всего сайта (content.js)
+   ========================================================================= */
 
-// 2. Функция для элементов дерева (каталог + тест-раны)
-function injectTreeTooltips() {
-    // Нацеливаемся на все ссылки внутри дерева jstree по классам со скриншотов
-    const treeLinks = document.querySelectorAll('#groupTree a, .caseDroppable, .jstree-clicked, [class*="jstree"] > a');
+// Обработчик наведения мыши
+function handleMouseOver(event) {
+    const target = event.target;
+    if (!target) return;
+
+    // 1. ПРОВЕРКА ДЛЯ КАТАЛОГА И ТЕСТ-РАНОВ
+    // Ищем, наведен ли курсор на само название кейса (в каталоге это .title, в ранах может быть ссылка или ячейка)
+    const caseLink = target.closest('a[href*="/cases/view/"], a[href*="/tests/view/"]');
     
-    treeLinks.forEach(link => {
-        const text = link.textContent.trim();
-        // Если у ссылки еще нет подсказки — прописываем её
-        if (text && !link.hasAttribute('title')) {
-            link.setAttribute('title', text);
-        }
-    });
-}
+    if (caseLink) {
+        // Вытаскиваем изолированный текстовый элемент названия, чтобы проигнорировать соседние колонки
+        const titleElement = caseLink.querySelector('.title') || caseLink.querySelector('span') || caseLink;
+        
+        // Вешаем подсказку только если мышка находится на самом текстовом элементе
+        if (titleElement && (target === titleElement || titleElement.contains(target))) {
+            const pureTitle = titleElement.textContent.trim();
 
-// Запуск всех фиксов
-function runAllTrackers() {
-    injectCaseTooltips();
-    injectTreeTooltips();
+            if (pureTitle && !titleElement.hasAttribute('title')) {
+                titleElement.setAttribute('title', pureTitle);
+
+                // Очищаем title у родительской ссылки-строки, чтобы не вызывать грязную плашку
+                if (caseLink !== titleElement) {
+                    caseLink.removeAttribute('title');
+                }
+
+                // Как только мышка уходит — мгновенно удаляем атрибут
+                titleElement.addEventListener('mouseleave', () => {
+                    titleElement.removeAttribute('title');
+                }, { once: true });
+            }
+        }
+        return; // Выходим из функции, если это был кейс
+    }
+
+    // 2. ПРОВЕРКА ДЛЯ БОКОВОГО ДЕРЕВА ПАПОК (Каталог + Тест-раны)
+    // Ищем, наведен ли курсор на папку в дереве jstree
+    const treeLink = target.closest('#groupTree a, .caseDroppable, .jstree-clicked, [class*="jstree"] > a');
+    
+    if (treeLink) {
+        // Пытаемся взять чистый внутренний спан с именем папки, если он есть, иначе саму ссылку дерева
+        const treeElement = treeLink.querySelector('span[id^="sectionNameAlt-"]') || treeLink.querySelector('span') || treeLink;
+        const pureTreeTitle = treeElement.textContent.trim();
+
+        if (pureTreeTitle && !treeElement.hasAttribute('title')) {
+            treeElement.setAttribute('title', pureTreeTitle);
+
+            // Очищаем родительскую ссылку
+            if (treeLink !== treeElement) {
+                treeLink.removeAttribute('title');
+            }
+
+            // Стираем подсказку при уходе мыши
+            treeElement.addEventListener('mouseleave', () => {
+                treeElement.removeAttribute('title');
+            }, { once: true });
+        }
+    }
 }
 
 // Инициализация расширения
 function init() {
-    console.log("🚀 TestRailBeautify: Универсальный трекер каталога и ранов запущен!");
+    console.log("🚀 TestRailBeautify: Глобальный динамический трекер успешно запущен!");
     
-    // Запускаем сразу при загрузке страницы
-    runAllTrackers();
-
-    // Следим за изменениями контента (пагинация, переключение вкладок)
-    const contentArea = document.getElementById('content') || document.body;
-    const contentObserver = new MutationObserver(() => {
-        runAllTrackers();
-    });
-    contentObserver.observe(contentArea, { childList: true, subtree: true });
-
-    // Следим за боковой панелью сайдбара (где живет дерево groupTree)
-    // Как только дерево раскрывается или обновляется, мы мгновенно вешаем подсказки
-    const sidebar = document.getElementById('sidebar') || document.querySelector('.sidebar') || document.body;
-    const treeObserver = new MutationObserver(() => {
-        injectTreeTooltips();
-    });
-    treeObserver.observe(sidebar, { childList: true, subtree: true });
+    // Слушаем движение мыши по всему документу. Никаких тяжелых MutationObserver!
+    document.addEventListener('mouseover', handleMouseOver, { passive: true });
 }
 
-// Старт скрипта
+// Безопасный старт скрипта
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
 } else {
