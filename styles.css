@@ -1,26 +1,26 @@
 /* ==========================================================================
-   TestRailBeautify — Стили оптимизации интерфейса (Separated Steps)
+   TestRailBeautify — Модульные стили оптимизации интерфейса под фиче-тоглы
    ========================================================================= */
 
-/* 1. АВТО-ВЫСОТА И УДАЛЕНИЕ ВНУТРЕННИХ СКРОЛЛОВ (ПРОСМОТР)
+/* 1. ФИЧА: РАЗДЕЛИТЕЛЬНЫЕ ЛИНИИ ШАГОВ (ПРОСМОТР КЕЙСА)
    ========================================================================= */
 
-/* Полный сброс фиксированной высоты и скроллбаров в ячейках шагов и текстовых блоках */
-td.step-content,
-td.step-content.hidden-vertical,
-div.markdown.content.like-textarea,
-.step-content div.like-textarea,
-.hidden-vertical div.like-textarea {
+/* Полный сброс фиксированной высоты и скроллбаров в ячейках шагов при включенном тогле */
+body.tr-beautify-steps td.step-content,
+body.tr-beautify-steps td.step-content.hidden-vertical,
+body.tr-beautify-steps div.markdown.content.like-textarea,
+body.tr-beautify-steps .step-content div.like-textarea,
+body.tr-beautify-steps .hidden-vertical div.like-textarea {
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
     overflow-y: visible !important;
 }
 
-/* Удаление визуального шума: внутренних рамок, теней и бэкграунда у имитаторов textarea */
-div.markdown.content.like-textarea,
-.step-content div.like-textarea,
-.hidden-vertical div.like-textarea {
+/* Удаление визуального шума у имитаторов textarea в шагах */
+body.tr-beautify-steps div.markdown.content.like-textarea,
+body.tr-beautify-steps .step-content div.like-textarea,
+body.tr-beautify-steps .hidden-vertical div.like-textarea {
     border: none !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -29,96 +29,91 @@ div.markdown.content.like-textarea,
     display: block !important;
 }
 
-/* 2. ОТСТУПЫ И РАЗДЕЛИТЕЛЬНЫЕ ЛИНИИ МЕЖДУ ШАГАМИ
-   ========================================================================= */
-
-/* Вертикальное выравнивание контента и добавление аккуратных внутренних отступов */
-td.step-content,
-td.step-content.hidden-vertical {
+/* Настройка внутренних отступов и создание аккуратной разделительной линии 1px сверху ячейки */
+body.tr-beautify-steps td.step-content,
+body.tr-beautify-steps td.step-content.hidden-vertical {
     padding-top: 16px !important;
     padding-bottom: 16px !important; 
     vertical-align: top !important;
-    
-    /* Идеальная замена рамки: рисует внутреннюю линию строго в 1px по верхнему краю ячейки. */
-    box-shadow: inset 0 1px 0 0 #d0d0d0 !important; 
+    box-shadow: inset 0 1px 0 0 #d0d0d0 !important; /* Тонкая линия 1px для светлых/темных тем */
 }
 
-/* Полностью удаляем старые псевдоэлементы-линии, чтобы они не двоились */
-td.step-content::before,
-td.step-content.hidden-vertical::before,
-td.step-content::after,
-td.step-content.hidden-vertical::after {
+/* Полностью стираем псевдоэлементы-линии, чтобы они не дублировались */
+body.tr-beautify-steps td.step-content::before,
+body.tr-beautify-steps td.step-content.hidden-vertical::before,
+body.tr-beautify-steps td.step-content::after,
+body.tr-beautify-steps td.step-content.hidden-vertical::after {
     display: none !important;
     content: none !important;
 }
 
-/* Жестко сбрасываем стандартные рамки TestRail во избежание коллизий */
-#stepsTable, 
-.steps-table, 
-#stepsTable tr, 
-.steps-table tr, 
-#stepsTable td, 
-.steps-table td {
+/* Жестко сбрасываем стандартные рамки TestRail во избежание коллизий с нашей линией */
+body.tr-beautify-steps #stepsTable, 
+body.tr-beautify-steps .steps-table, 
+body.tr-beautify-steps #stepsTable tr, 
+body.tr-beautify-steps .steps-table tr, 
+body.tr-beautify-steps #stepsTable td, 
+body.tr-beautify-steps .steps-table td {
     border: none !important;
     border-top: none !important;
     border-bottom: none !important;
 }
 
-/* 3. РЕЖИМ РЕДАКТИРОВАНИЯ: АВТО-ВЫСОТА И ОФОРМЛЕНИЕ ПОЛЕЙ ВВОДА
+
+/* 2. ФИЧА: РЕЖИМ РЕДАКТИРОВАНИЯ (АВТО-ВЫСОТА И ОФОРМЛЕНИЕ ПОЛЕЙ ВВОДА)
    ========================================================================= */
 
-/* Снимаем ограничения по высоте с родительских контейнеров-оберток */
-div.textarea-resizable,
-.textarea-resizable {
+/* Снимаем ограничения по высоте с родительских контейнеров-оберток в Edit Mode */
+body.tr-beautify-edit div.textarea-resizable,
+body.tr-beautify-edit .textarea-resizable {
     height: auto !important;
     max-width: 100% !important;
     overflow: visible !important;
 }
 
-/* Настраиваем поля ввода (textarea), убираем скроллы и возвращаем рамки */
-textarea.textarea-with-grippie,
-textarea.form-control,
-#stepsTable textarea,
-textarea[id^="stepExpected-"],
-textarea[id^="stepContent-"] {
+/* Раскрываем текстовые поля (textarea), убираем скроллбары и задаем рамки с отступами */
+body.tr-beautify-edit textarea.textarea-with-grippie,
+body.tr-beautify-edit textarea.form-control,
+body.tr-beautify-edit #stepsTable textarea,
+body.tr-beautify-edit textarea[id^="stepExpected-"],
+body.tr-beautify-edit textarea[id^="stepContent-"] {
     height: auto !important;
-    min-height: 140px !important;     /* Базовая высота пустого поля */
-    max-height: none !important;      /* Безлимитный рост вниз */
-    field-sizing: content !important; /* Автовысота под текст (современный стандарт) */
-    resize: vertical !important;      /* Возможность ручного изменения высоты */
+    min-height: 140px !important;     /* Удобная стартовая высота пустого поля */
+    max-height: none !important;      /* Разрешаем безлимитный рост вниз */
+    field-sizing: content !important; /* Современный нативный стандарт автовысоты под контент */
+    resize: vertical !important;      /* Оставляем возможность ручной регулировки по высоте */
     overflow: visible !important;
     overflow-y: visible !important;
     
-    /* Аккуратная рамка со всех сторон для светлых/темных тем */
-    border: 1px solid #d0d0d0 !important; 
+    border: 1px solid #d0d0d0 !important; /* Аккуратная рамка вокруг поля */
     border-radius: 4px !important;
-    
-    /* Нижний отступ защищает встроенные иконки картинок/таблиц от наплыва текста */
-    padding: 8px 8px 32px 8px !important; 
+    padding: 8px 8px 32px 8px !important; /* Увеличенный нижний отступ защищает иконки от наплыва букв */
 }
 
-/* Скрываем стандартный элемент grippie для ручного растягивания */
-div.textarea-grippie {
+/* Прячем стандартную полоску grippie для ручного растягивания, так как поле растет само */
+body.tr-beautify-edit div.textarea-grippie {
     display: none !important;
 }
-/* 4. ОПИСАНИЕ ГРУПП И СЕКЦИЙ (АВТО-ВЫСОТА И УДАЛЕНИЕ СКРОЛЛОВ)
+
+
+/* 3. ФИЧА: АВТО-ВЫСОТА ОПИСАНИЯ ПАПОК (КАТАЛОГ + РАНЫ)
    ========================================================================= */
 
-/* Убираем ограничения по высоте и внутренние скроллбары у контейнеров описания */
-#groups div.scroll-auto,
-#groupContainer div.scroll-auto,
-div[id^="sectionDesc-"].scroll-auto,
-div.scroll-auto {
+/* Уничтожаем скроллбары и раскрываем блоки описания секций на всю высоту текста */
+body.tr-beautify-folder-desc #groups div.scroll-auto,
+body.tr-beautify-folder-desc #groupContainer div.scroll-auto,
+body.tr-beautify-folder-desc div[id^="sectionDesc-"].scroll-auto,
+body.tr-beautify-folder-desc div.scroll-auto {
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
     overflow-y: visible !important;
 }
 
-/* Гарантируем, что внутренний блок с разметкой markdown тоже будет расти естественно */
-#groups div.scroll-auto-inner,
-#groupContainer div.scroll-auto-inner,
-div.scroll-auto-inner.markdown {
+/* Раскрываем внутренние markdown-контейнеры описания */
+body.tr-beautify-folder-desc #groups div.scroll-auto-inner,
+body.tr-beautify-folder-desc #groupContainer div.scroll-auto-inner,
+body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;

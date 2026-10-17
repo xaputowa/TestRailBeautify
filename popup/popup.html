@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #1e1e1e;
+      color: #e3e3e3;
+      margin: 0;
+      padding: 14px;
+    }
+    .header {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 4px 0;
+    }
+    .toggle-row.main-row {
+      background-color: #2a2a2a;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .label {
+      font-size: 13px;
+    }
+    .main-row .label {
+      font-weight: bold;
+    }
+    /* Стилизация красивого ползунка (Switch) */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #444;
+      transition: .2s;
+      border-radius: 20px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px; width: 14px;
+      left: 3px; bottom: 3px;
+      background-color: #fff;
+      transition: .2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4caf50;
+    }
+    input:checked + .slider:before {
+      transform: translateX(16px);
+    }
+    /* Стили для дочерних тоглов при выключенном главном */
+    .disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <span>TestRailBeautify</span>
+  </div>
+
+  <!-- Главный включатель -->
+  <div class="toggle-row main-row">
+    <span class="label">Включить расширение</span>
+    <label class="switch">
+      <input type="checkbox" id="mainToggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Фиче-тоглы под каждую нашу фичу -->
+  <div id="featuresBlock">
+    <div class="toggle-row">
+      <span class="label">Разделительные линии шагов</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleStepsLines" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <span class="label">Автовысота полей ввода (Edit)</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleEditMode" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <span class="label">Нативные подсказки названий</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleTitles" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <span class="label">Автовысота описания папок</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleFolderDesc" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

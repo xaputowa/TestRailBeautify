@@ -1,59 +1,47 @@
 /* ==========================================================================
-   TestRailBeautify — Динамический трекер подсказок для всего сайта (content.js)
+   TestRailBeautify — Управляющая логика фиче-тоглов (content.js)
    ========================================================================= */
 
-// Обработчик наведения мыши
+// Переменная для контроля работы мышиного трекера подсказок
+let isTitlesFeatureActive = true;
+
+// 1. Динамический трекер подсказок (наша стабильная логика)
 function handleMouseOver(event) {
+    // Если фича подсказок отключена в меню — полностью игнорируем события мыши
+    if (!isTitlesFeatureActive) return;
+
     const target = event.target;
     if (!target) return;
 
-    // 1. ПРОВЕРКА ДЛЯ КАТАЛОГА И ТЕСТ-РАНОВ
-    // Ищем, наведен ли курсор на само название кейса (в каталоге это .title, в ранах может быть ссылка или ячейка)
+    // Проверка для каталога и тест-ранов
     const caseLink = target.closest('a[href*="/cases/view/"], a[href*="/tests/view/"]');
-    
     if (caseLink) {
-        // Вытаскиваем изолированный текстовый элемент названия, чтобы проигнорировать соседние колонки
         const titleElement = caseLink.querySelector('.title') || caseLink.querySelector('span') || caseLink;
-        
-        // Вешаем подсказку только если мышка находится на самом текстовом элементе
         if (titleElement && (target === titleElement || titleElement.contains(target))) {
             const pureTitle = titleElement.textContent.trim();
-
             if (pureTitle && !titleElement.hasAttribute('title')) {
                 titleElement.setAttribute('title', pureTitle);
-
-                // Очищаем title у родительской ссылки-строки, чтобы не вызывать грязную плашку
                 if (caseLink !== titleElement) {
                     caseLink.removeAttribute('title');
                 }
-
-                // Как только мышка уходит — мгновенно удаляем атрибут
                 titleElement.addEventListener('mouseleave', () => {
                     titleElement.removeAttribute('title');
                 }, { once: true });
             }
         }
-        return; // Выходим из функции, если это был кейс
+        return;
     }
 
-    // 2. ПРОВЕРКА ДЛЯ БОКОВОГО ДЕРЕВА ПАПОК (Каталог + Тест-раны)
-    // Ищем, наведен ли курсор на папку в дереве jstree
+    // Проверка для бокового дерева папок
     const treeLink = target.closest('#groupTree a, .caseDroppable, .jstree-clicked, [class*="jstree"] > a');
-    
     if (treeLink) {
-        // Пытаемся взять чистый внутренний спан с именем папки, если он есть, иначе саму ссылку дерева
         const treeElement = treeLink.querySelector('span[id^="sectionNameAlt-"]') || treeLink.querySelector('span') || treeLink;
         const pureTreeTitle = treeElement.textContent.trim();
-
         if (pureTreeTitle && !treeElement.hasAttribute('title')) {
             treeElement.setAttribute('title', pureTreeTitle);
-
-            // Очищаем родительскую ссылку
             if (treeLink !== treeElement) {
                 treeLink.removeAttribute('title');
             }
-
-            // Стираем подсказку при уходе мыши
             treeElement.addEventListener('mouseleave', () => {
                 treeElement.removeAttribute('title');
             }, { once: true });
@@ -61,12 +49,61 @@ function handleMouseOver(event) {
     }
 }
 
+// 2. Функция применения классов конфигурации на тег body
+function applyFeatureClasses() {
+    const keys = ['main', 'stepsLines', 'editMode', 'titles', 'folderDesc'];
+    
+    chrome.storage.local.get(keys, (res) => {
+        if (!document.body) return;
+
+        // Главный выключатель расширения
+        const isMainActive = res.main !== false;
+
+        // Если расширение выключено — полностью очищаем body от наших классов и отключаем подсказки
+        if (!isMainActive) {
+            document.body.classList.remove('tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc');
+            isTitlesFeatureActive = false;
+            console.log("💤 TestRailBeautify: Расширение полностью отключено.");
+            return;
+        }
+
+        // Управляем классами для стилей (styles.css) в зависимости от тоглов
+        // Чекбокс включен, если в базе нет значения false
+        if (res.stepsLines !== false) document.body.classList.add('tr-beautify-steps');
+        else document.body.classList.remove('tr-beautify-steps');
+
+        if (res.editMode !== false) document.body.classList.add('tr-beautify-edit');
+        else document.body.classList.remove('tr-beautify-edit');
+
+        if (res.folderDesc !== false) document.body.classList.add('tr-beautify-folder-desc');
+        else document.body.classList.remove('tr-beautify-folder-desc');
+
+        // Управляем активностью JS-фичи подсказок
+        isTitlesFeatureActive = res.titles !== false;
+
+        console.log("🚀 TestRailBeautify: Конфигурация фич успешно обновлена!");
+    });
+}
+
 // Инициализация расширения
 function init() {
-    console.log("🚀 TestRailBeautify: Глобальный динамический трекер успешно запущен!");
-    
-    // Слушаем движение мыши по всему документу. Никаких тяжелых MutationObserver!
+    if (!document.body) {
+        document.addEventListener('DOMContentLoaded', init);
+        return;
+    }
+
+    // При загрузке страницы мгновенно накатываем сохраненные настройки
+    applyFeatureClasses();
+
+    // Запускаем глобальный слушатель мыши для подсказок
     document.addEventListener('mouseover', handleMouseOver, { passive: true });
+
+    // Слушаем сигналы от всплывающего popup-меню для мгновенного переключения «на лету»
+    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+        if (message.action === "updateStyles") {
+            applyFeatureClasses();
+        }
+    });
 }
 
 // Безопасный старт скрипта
