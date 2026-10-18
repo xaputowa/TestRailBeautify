@@ -89,7 +89,7 @@ body.tr-beautify-edit .textarea-resizable {
     overflow: visible !important;
 }
 
-/* Раскрываем текстовые поля (textarea), убираем скроллбары и задаем рамки с отступами */
+/* Раскрываем текстовые поля (textarea), убираем скроллбары и настраиваем отступы */
 body.tr-beautify-edit textarea.textarea-with-grippie,
 body.tr-beautify-edit textarea.form-control,
 body.tr-beautify-edit #stepsTable textarea,
@@ -102,10 +102,31 @@ body.tr-beautify-edit textarea[id^="stepContent-"] {
     resize: vertical !important;      /* Оставляем возможность ручной регулировки высоты */
     overflow: visible !important;
     overflow-y: visible !important;
-    
-    border: 1px solid #d0d0d0 !important; /* Аккуратная рамка вокруг поля */
     border-radius: 4px !important;
     padding: 8px 8px 32px 8px !important; /* Увеличенный нижний отступ защищает встроенные иконки */
+}
+
+/* 🎨 ТЕМА 1: СВЕТЛАЯ / МОДЕРН (Modern / Light)
+   Мягкая, аккуратная серая обводка полей ввода */
+body.modern.tr-beautify-edit textarea.textarea-with-grippie,
+body.modern.tr-beautify-edit textarea.form-control,
+body.light.tr-beautify-edit textarea.textarea-with-grippie,
+body.light.tr-beautify-edit textarea.form-control {
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* 🎨 ТЕМА 2: ТЕМНАЯ (Dark)
+   Глубокий тёмно-серый цвет рамки под тёмный бэкграунд */
+body.dark.tr-beautify-edit textarea.textarea-with-grippie,
+body.dark.tr-beautify-edit textarea.form-control {
+    border: 1px solid #444444 !important;
+}
+
+/* 🎨 ТЕМА 3: КЛАССИЧЕСКАЯ СИНЯЯ (Classic)
+   Серо-синеватая аккуратная рамка в цвет классической палитры TestRail */
+body.classic.tr-beautify-edit textarea.textarea-with-grippie,
+body.classic.tr-beautify-edit textarea.form-control {
+    border: 1px solid #b0bec5 !important;
 }
 
 /* Прячем стандартную полоску grippie для ручного растягивания, так как поле растет само */
