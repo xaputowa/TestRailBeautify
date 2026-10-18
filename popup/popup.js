@@ -1,31 +1,31 @@
 const mainToggle = document.getElementById('mainToggle');
 const featuresBlock = document.getElementById('featuresBlock');
 
-// Список всех фиче-тоглов
+// Список новых переименованных и разделенных фиче-тоглов
 const toggles = {
   main: mainToggle,
   stepsLines: document.getElementById('toggleStepsLines'),
-  editMode: document.getElementById('toggleEditMode'),
-  titles: document.getElementById('toggleTitles'),
-  folderDesc: document.getElementById('toggleFolderDesc')
+  folderDesc: document.getElementById('toggleFolderDesc'),
+  caseTitles: document.getElementById('toggleCaseTitles'),
+  treeTitles: document.getElementById('toggleTreeTitles'),
+  editMode: document.getElementById('toggleEditMode')
 };
 
-// Загружаем сохраненное состояние при открытии меню
+// Загружаем состояние из памяти при открытии всплывающего окна
 chrome.storage.local.get(Object.keys(toggles), (result) => {
   Object.keys(toggles).forEach(key => {
-    // Если состояние еще не сохранялось, по умолчанию ставим true (включено)
+    // По умолчанию все фичи включены (true)
     toggles[key].checked = result[key] !== false;
   });
   updateFeaturesBlockState();
 });
 
-// Слушаем изменения тоглов
+// Слушаем клики по переключателям
 Object.keys(toggles).forEach(key => {
   toggles[key].addEventListener('change', () => {
     const state = {};
     state[key] = toggles[key].checked;
     
-    // Сохраняем в память расширения
     chrome.storage.local.set(state, () => {
       if (key === 'main') updateFeaturesBlockState();
       notifyContentScript();
@@ -33,7 +33,7 @@ Object.keys(toggles).forEach(key => {
   });
 });
 
-// Блокируем саб-тоглы, если главный выключатель выключен
+// Блокируем меню, если расширение выключено главным тоглом
 function updateFeaturesBlockState() {
   if (mainToggle.checked) {
     featuresBlock.classList.remove('disabled');
@@ -42,13 +42,11 @@ function updateFeaturesBlockState() {
   }
 }
 
-// Отправляем сигнал на активную вкладку TestRail для мгновенного применения стилей
+// Отправка сигнала странице TestRail для динамического обновления
 function notifyContentScript() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    if (tabs[0]?.id) {
-      chrome.tabs.sendMessage(tabs[0].id, { action: "updateStyles" }).catch(() => {
-        // Игнорируем ошибку, если вкладка не является страницей TestRail
-      });
+    if (tabs?.[0]?.id) {
+      chrome.tabs.sendMessage(tabs[0].id, { action: "updateStyles" }).catch(() => {});
     }
   });
 }

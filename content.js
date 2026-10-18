@@ -2,56 +2,65 @@
    TestRailBeautify — Управляющая логика фиче-тоглов (content.js)
    ========================================================================= */
 
-// Переменная для контроля работы мышиного трекера подсказок
-let isTitlesFeatureActive = true;
+// Переменные для независимого контроля мышиных подсказок
+let isCaseTitlesActive = true;
+let isTreeTitlesActive = true;
 
-// 1. Динамический трекер подсказок (наша стабильная логика)
+// Главный динамический обработчик наведения мыши
 function handleMouseOver(event) {
-    // Если фича подсказок отключена в меню — полностью игнорируем события мыши
-    if (!isTitlesFeatureActive) return;
-
     const target = event.target;
     if (!target) return;
 
-    // Проверка для каталога и тест-ранов
-    const caseLink = target.closest('a[href*="/cases/view/"], a[href*="/tests/view/"]');
-    if (caseLink) {
-        const titleElement = caseLink.querySelector('.title') || caseLink.querySelector('span') || caseLink;
-        if (titleElement && (target === titleElement || titleElement.contains(target))) {
-            const pureTitle = titleElement.textContent.trim();
-            if (pureTitle && !titleElement.hasAttribute('title')) {
-                titleElement.setAttribute('title', pureTitle);
-                if (caseLink !== titleElement) {
-                    caseLink.removeAttribute('title');
+    // 1. ПРОВЕРКА ДЛЯ КАТАЛОГА И ТЕСТ-РАНОВ (Тогл: Подсказки названий кейсов)
+    if (isCaseTitlesActive) {
+        const caseLink = target.closest('a[href*="/cases/view/"], a[href*="/tests/view/"]');
+        if (caseLink) {
+            const titleElement = caseLink.querySelector('.title') || caseLink.querySelector('span') || caseLink;
+            
+            if (titleElement && (target === titleElement || titleElement.contains(target))) {
+                const pureTitle = titleElement.textContent.trim();
+
+                if (pureTitle && !titleElement.hasAttribute('title')) {
+                    titleElement.setAttribute('title', pureTitle);
+
+                    if (caseLink !== titleElement) {
+                        caseLink.removeAttribute('title');
+                    }
+
+                    titleElement.addEventListener('mouseleave', () => {
+                        titleElement.removeAttribute('title');
+                    }, { once: true });
                 }
-                titleElement.addEventListener('mouseleave', () => {
-                    titleElement.removeAttribute('title');
-                }, { once: true });
             }
+            return; // Выходим, если это был кейс
         }
-        return;
     }
 
-    // Проверка для бокового дерева папок
-    const treeLink = target.closest('#groupTree a, .caseDroppable, .jstree-clicked, [class*="jstree"] > a');
-    if (treeLink) {
-        const treeElement = treeLink.querySelector('span[id^="sectionNameAlt-"]') || treeLink.querySelector('span') || treeLink;
-        const pureTreeTitle = treeElement.textContent.trim();
-        if (pureTreeTitle && !treeElement.hasAttribute('title')) {
-            treeElement.setAttribute('title', pureTreeTitle);
-            if (treeLink !== treeElement) {
-                treeLink.removeAttribute('title');
+    // 2. ПРОВЕРКА ДЛЯ БОКОВОГО ДЕРЕВА ПАПОК (Тогл: Подсказки в дереве папок)
+    if (isTreeTitlesActive) {
+        const treeLink = target.closest('#groupTree a, .caseDroppable, .jstree-clicked, [class*="jstree"] > a');
+        if (treeLink) {
+            const treeElement = treeLink.querySelector('span[id^="sectionNameAlt-"]') || treeLink.querySelector('span') || treeLink;
+            const pureTreeTitle = treeElement.textContent.trim();
+
+            if (pureTreeTitle && !treeElement.hasAttribute('title')) {
+                treeElement.setAttribute('title', pureTreeTitle);
+
+                if (treeLink !== treeElement) {
+                    treeLink.removeAttribute('title');
+                }
+
+                treeElement.addEventListener('mouseleave', () => {
+                    treeElement.removeAttribute('title');
+                }, { once: true });
             }
-            treeElement.addEventListener('mouseleave', () => {
-                treeElement.removeAttribute('title');
-            }, { once: true });
         }
     }
 }
 
-// 2. Функция применения классов конфигурации на тег body
+// Функция динамического применения классов и конфигураций на тег body
 function applyFeatureClasses() {
-    const keys = ['main', 'stepsLines', 'editMode', 'titles', 'folderDesc'];
+    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode'];
     
     chrome.storage.local.get(keys, (res) => {
         if (!document.body) return;
@@ -59,16 +68,16 @@ function applyFeatureClasses() {
         // Главный выключатель расширения
         const isMainActive = res.main !== false;
 
-        // Если расширение выключено — полностью очищаем body от наших классов и отключаем подсказки
+        // Если расширение выключено — полностью очищаем body и выключаем все скрипты
         if (!isMainActive) {
             document.body.classList.remove('tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc');
-            isTitlesFeatureActive = false;
+            isCaseTitlesActive = false;
+            isTreeTitlesActive = false;
             console.log("💤 TestRailBeautify: Расширение полностью отключено.");
             return;
         }
 
-        // Управляем классами для стилей (styles.css) в зависимости от тоглов
-        // Чекбокс включен, если в базе нет значения false
+        // Управляем CSS-классами для стилей (styles.css)
         if (res.stepsLines !== false) document.body.classList.add('tr-beautify-steps');
         else document.body.classList.remove('tr-beautify-steps');
 
@@ -78,8 +87,9 @@ function applyFeatureClasses() {
         if (res.folderDesc !== false) document.body.classList.add('tr-beautify-folder-desc');
         else document.body.classList.remove('tr-beautify-folder-desc');
 
-        // Управляем активностью JS-фичи подсказок
-        isTitlesFeatureActive = res.titles !== false;
+        // Независимо управляем активностью JS-подсказок
+        isCaseTitlesActive = res.caseTitles !== false;
+        isTreeTitlesActive = res.treeTitles !== false;
 
         console.log("🚀 TestRailBeautify: Конфигурация фич успешно обновлена!");
     });
@@ -106,7 +116,7 @@ function init() {
     });
 }
 
-// Безопасный старт скрипта
+// Безопасный старт скрипта в зависимости от готовности DOM дерева страницы
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
 } else {
