@@ -3,26 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <style>
-    body {
+    /* ==========================================================================
+       БАЗОВЫЕ СТИЛИ ПОПАПА И СВЕТЛАЯ ТЕМА (ПО УМОЛЧАНИЮ)
+       ========================================================================= */
+    html, body {
+      background-color: #ffffff !important; /* Белый фон для светлой темы */
+      margin: 0 !important;
+      padding: 0 !important;
       width: 290px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #1e1e1e;
-      color: #e3e3e3;
-      margin: 0;
-      padding: 14px;
     }
+
+    /* Монолитный строго прямоугольный контейнер без радиусов и кривых краев */
+    .popup-wrapper {
+      background-color: #ffffff !important;
+      color: #1e293b !important;
+      padding: 14px !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    }
+
     .header {
       font-size: 16px;
       font-weight: bold;
       margin-bottom: 12px;
-      border-bottom: 1px solid #333;
+      border-bottom: 1px solid #e2e8f0;
       padding-bottom: 8px;
     }
     .section-title {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #888;
+      color: #64748b;
       margin: 14px 0 6px 0;
       font-weight: bold;
     }
@@ -34,7 +45,7 @@
       padding: 4px 0;
     }
     .toggle-row.main-row {
-      background-color: #2a2a2a;
+      background-color: #f1f5f9;
       padding: 8px;
       border-radius: 6px;
       margin-bottom: 4px;
@@ -45,109 +56,154 @@
     .main-row .label {
       font-weight: bold;
     }
-    /* Свитч переключателя */
+
+    /* Свитч переключателя (Контейнер) 
+       Делаем его чуть шире (38px) и выше (22px) для идеальной соосности */
     .switch {
       position: relative;
       display: inline-block;
-      width: 36px;
-      height: 20px;
+      width: 38px;
+      height: 22px;
     }
     .switch input {
       opacity: 0;
       width: 0;
       height: 0;
     }
+    
+    /* Дорожка ползунка */
     .slider {
       position: absolute;
       cursor: pointer;
       top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #444;
+      background-color: #cbd5e1;
       transition: .2s;
-      border-radius: 20px;
+      border-radius: 22px;
     }
+    
+    /* Белая точка (бегунок):
+       При высоте контейнера 22px и высоте точки 14px мы получаем 
+       идеальные, чистые 4 пикселя зазора сверху и слева (22 - 14 = 8 / 2 = 4px) */
     .slider:before {
       position: absolute;
       content: "";
-      height: 14px; width: 14px;
-      left: 3px; bottom: 3px;
+      height: 14px; 
+      width: 14px;
+      top: 4px !important;
+      left: 4px !important;
+      right: auto;
       background-color: #fff;
       transition: .2s;
       border-radius: 50%;
     }
+    
     input:checked + .slider {
       background-color: #4caf50;
     }
+    
+    /* Сдвиг точки во включенное состояние:
+       Смещаем ровно на 16px вправо. Математика: 4px (зазор) + 14px (точка) + 16px (сдвиг) = 34px. 
+       До конца нового контейнера (38px) остается ровно 4px! Абсолютная симметрия! */
     input:checked + .slider:before {
-      transform: translateX(16px);
+      transform: translateX(16px) !important;
     }
+    
     .disabled {
       opacity: 0.3;
       pointer-events: none;
+    }
+
+    /* ==========================================================================
+       АВТОМАТИЧЕСКАЯ ТЕМНАЯ ТЕМА (ПРИ СИСТЕМНОЙ ТЕМНОЙ ТЕМЕ)
+       ========================================================================= */
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #1e1e1e !important; /* Угольный фон для темной темы */
+      }
+      .popup-wrapper {
+        background-color: #1e1e1e !important;
+        color: #e3e3e3 !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+      }
+      .header {
+        border-bottom: 1px solid #333333;
+      }
+      .section-title {
+        color: #888888;
+      }
+      .toggle-row.main-row {
+        background-color: #2a2a2a;
+      }
+      .slider {
+        background-color: #444444;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="header">TestRailBeautify</div>
+  <div class="popup-wrapper">
+    <div class="header">TestRailBeautify</div>
 
-  <!-- Главный рубильник -->
-  <div class="toggle-row main-row">
-    <span class="label">Включить расширение</span>
-    <label class="switch">
-      <input type="checkbox" id="mainToggle" checked>
-      <span class="slider"></span>
-    </label>
-  </div>
-
-  <!-- Блок всех фич под управлением главного тоглы -->
-  <div id="featuresBlock">
-    
-    <!-- РАЗДЕЛ 1: ПРОСМОТР -->
-    <div class="section-title">Просмотр кейсов</div>
-    
-    <div class="toggle-row">
-      <span class="label">Раскрывать шаги (без скролла)</span>
+    <!-- Главный рубильник -->
+    <div class="toggle-row main-row">
+      <span class="label">Включить расширение</span>
       <label class="switch">
-        <input type="checkbox" id="toggleStepsLines" checked>
+        <input type="checkbox" id="mainToggle" checked>
         <span class="slider"></span>
       </label>
     </div>
 
-    <div class="toggle-row">
-      <span class="label">Раскрывать описания папок</span>
-      <label class="switch">
-        <input type="checkbox" id="toggleFolderDesc" checked>
-        <span class="slider"></span>
-      </label>
+    <!-- Блок всех фич под управлением главного тоглы -->
+    <div id="featuresBlock">
+      
+      <!-- РАЗДЕЛ 1: ПРОСМОТР -->
+      <div class="section-title">Просмотр кейсов</div>
+      
+      <div class="toggle-row">
+        <span class="label">Раскрывать шаги (без скролла)</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleStepsLines" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <span class="label">Раскрывать описания папок</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleFolderDesc" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <span class="label">Подсказки названий кейсов</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleCaseTitles" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <span class="label">Подсказки в дереве папок</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleTreeTitles" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- РАЗДЕЛ 2: РЕДАКТИРОВАНИЕ -->
+      <div class="section-title">Редактирование кейсов</div>
+
+      <div class="toggle-row">
+        <span class="label">Автовысота полей ввода</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleEditMode" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
     </div>
-
-    <div class="toggle-row">
-      <span class="label">Подсказки названий кейсов</span>
-      <label class="switch">
-        <input type="checkbox" id="toggleCaseTitles" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-
-    <div class="toggle-row">
-      <span class="label">Подсказки в дереве папок</span>
-      <label class="switch">
-        <input type="checkbox" id="toggleTreeTitles" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-
-    <!-- РАЗДЕЛ 2: РЕДАКТИРОВАНИЕ -->
-    <div class="section-title">Редактирование кейсов</div>
-
-    <div class="toggle-row">
-      <span class="label">Автовысота полей ввода</span>
-      <label class="switch">
-        <input type="checkbox" id="toggleEditMode" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-
   </div>
 
   <script src="popup.js"></script>
