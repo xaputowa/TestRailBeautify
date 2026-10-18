@@ -29,16 +29,34 @@ body.tr-beautify-steps .hidden-vertical div.like-textarea {
     display: block !important;
 }
 
-/* Настройка внутренних отступов и создание аккуратной разделительной линии 1px сверху ячейки */
+/* Настройка внутренних отступов для всех ячеек шагов */
 body.tr-beautify-steps td.step-content,
 body.tr-beautify-steps td.step-content.hidden-vertical {
     padding-top: 16px !important;
     padding-bottom: 16px !important; 
     vertical-align: top !important;
-    box-shadow: inset 0 1px 0 0 #d0d0d0 !important; /* Тонкая линия 1px для светлых/темных тем */
 }
 
-/* Полностью стираем псевдоэлементы-линии, чтобы они не дублировались */
+/* 🎨 ТЕМА 1: СВЕТЛАЯ / МОДЕРН (Modern / Light)
+   Если у body есть класс modern или light, делаем мягкую серую линию */
+body.modern.tr-beautify-steps td.step-content,
+body.light.tr-beautify-steps td.step-content {
+    box-shadow: inset 0 1px 0 0 #aecade !important;
+}
+
+/* 🎨 ТЕМА 2: ТЕМНАЯ (Dark)
+   Если у body класс dark, делаем контрастную темно-серую линию */
+body.dark.tr-beautify-steps td.step-content {
+    box-shadow: inset 0 1px 0 0 #404040 !important;
+}
+
+/* 🎨 ТЕМА 3: КЛАССИЧЕСКАЯ СИНЯЯ (Classic) — ПОЙМАНА НА СКРИНШОТЕ!
+   Если у body класс classic, делаем аккуратную серо-синюю линию */
+body.classic.tr-beautify-steps td.step-content {
+    box-shadow: inset 0 1px 0 0 #d7d7d7 !important;
+}
+
+/* Полный сброс старых псевдоэлементов во избежание двоения линий */
 body.tr-beautify-steps td.step-content::before,
 body.tr-beautify-steps td.step-content.hidden-vertical::before,
 body.tr-beautify-steps td.step-content::after,
@@ -47,7 +65,7 @@ body.tr-beautify-steps td.step-content.hidden-vertical::after {
     content: none !important;
 }
 
-/* Жестко сбрасываем стандартные рамки TestRail во избежание коллизий с нашей линией */
+/* Жестко сбрасываем стандартные рамки TestRail во избежание коллизий */
 body.tr-beautify-steps #stepsTable, 
 body.tr-beautify-steps .steps-table, 
 body.tr-beautify-steps #stepsTable tr, 
@@ -78,16 +96,16 @@ body.tr-beautify-edit #stepsTable textarea,
 body.tr-beautify-edit textarea[id^="stepExpected-"],
 body.tr-beautify-edit textarea[id^="stepContent-"] {
     height: auto !important;
-    min-height: 140px !important;     /* Удобная стартовая высота пустого поля */
-    max-height: none !important;      /* Разрешаем безлимитный рост вниз */
-    field-sizing: content !important; /* Современный нативный стандарт автовысоты под контент */
-    resize: vertical !important;      /* Оставляем возможность ручной регулировки по высоте */
+    min-height: 140px !important;     /* Удобная стартовая высота пустого по умолчанию поля */
+    max-height: none !important;      /* Разрешаем безлимитный рост вниз под контент */
+    field-sizing: content !important; /* Современный нативный стандарт автовысоты под текст */
+    resize: vertical !important;      /* Оставляем возможность ручной регулировки высоты */
     overflow: visible !important;
     overflow-y: visible !important;
     
     border: 1px solid #d0d0d0 !important; /* Аккуратная рамка вокруг поля */
     border-radius: 4px !important;
-    padding: 8px 8px 32px 8px !important; /* Увеличенный нижний отступ защищает иконки от наплыва букв */
+    padding: 8px 8px 32px 8px !important; /* Увеличенный нижний отступ защищает встроенные иконки */
 }
 
 /* Прячем стандартную полоску grippie для ручного растягивания, так как поле растет само */
