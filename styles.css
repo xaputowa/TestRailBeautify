@@ -195,27 +195,27 @@ body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:fir
    Только радиус: не меняем border-collapse/overflow, чтобы не ломать
    вёрстку строк TestRail (копирование кейса, обрезка текста) */
 body.tr-beautify-modern.tr-beautify-radius-grid .grid {
-    border-radius: 8px !important;
+    border-radius: 12px !important;
 }
 
 /* Углы шапки и первого ряда под общий радиус: фон ячеек не должен вылезать за углы корпуса */
 body.tr-beautify-modern.tr-beautify-radius-grid .grid th:first-child,
 body.tr-beautify-modern.tr-beautify-radius-grid .grid tr:first-child td:first-child {
-    border-top-left-radius: 8px !important;
+    border-top-left-radius: 12px !important;
 }
 body.tr-beautify-modern.tr-beautify-radius-grid .grid th:last-child,
 body.tr-beautify-modern.tr-beautify-radius-grid .grid tr:first-child td:last-child {
-    border-top-right-radius: 8px !important;
+    border-top-right-radius: 12px !important;
 }
 
 /* Блочные обёртки таблиц в теме имеют радиус 4px — наращиваем */
 body.tr-beautify-modern.tr-beautify-radius-grid .grid-frame {
-    border-radius: 8px !important;
+    border-radius: 12px !important;
 }
 
 /* Углы контейнера дерева под общий радиус */
 body.tr-beautify-modern.tr-beautify-radius-tree #groupTreeContainer {
-    border-radius: 8px !important;
+    border-radius: 12px !important;
 }
 
 /* Ссылки внутри строк таблиц */
@@ -242,13 +242,13 @@ body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"] {
 
 /* --- 4.7 ДИАЛОГОВЫЕ ОКНА --- */
 body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
-    border-radius: 12px !important;
+    border-radius: 14px !important;
     overflow: hidden !important;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
 body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-title {
-    border-radius: 12px 12px 0 0 !important;
+    border-radius: 14px 14px 0 0 !important;
 }
 
 /* --- 4.8 ВЫПАДАЮЩИЕ МЕНЮ (dropdown) --- */
