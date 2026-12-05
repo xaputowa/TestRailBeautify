@@ -10,12 +10,10 @@ const toggles = {
   treeTitles: document.getElementById('toggleTreeTitles'),
   editMode: document.getElementById('toggleEditMode'),
   modernStyle: document.getElementById('toggleModernStyle'),
-  radiusNav: document.getElementById('toggleRadiusNav'),
   radiusToolbar: document.getElementById('toggleRadiusToolbar'),
   radiusGrid: document.getElementById('toggleRadiusGrid'),
   radiusTree: document.getElementById('toggleRadiusTree'),
   radiusButtons: document.getElementById('toggleRadiusButtons'),
-  radiusFields: document.getElementById('toggleRadiusFields'),
   radiusDialogs: document.getElementById('toggleRadiusDialogs'),
   radiusDropdowns: document.getElementById('toggleRadiusDropdowns')
 };

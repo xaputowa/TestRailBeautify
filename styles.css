@@ -162,15 +162,6 @@ body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
 /* 4. ФИЧА: СОВРЕМЕННЫЙ СТИЛЬ (СКРУГЛЕНИЯ И МЯГКИЕ ТЕНИ)
    ========================================================================= */
 
-/* --- 4.1 ВЕРХНЯЯ НАВИГАЦИЯ (шапка): пункты меню как скруглённые "пилюли" --- */
-body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu a {
-    border-radius: 8px !important;
-}
-
-body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu .header-menu-item-selected a {
-    border-radius: 8px 8px 0 0 !important;
-}
-
 /* --- 4.2 ПАНЕЛИ КНОПОК (.toolbar: content-header-toolbar, #contentToolbar и др.)
    Рамка и фон ленты находятся на контейнере .toolbar, а кнопки лишь перекрывают
    его фон того же цвета, поэтому скруглять нужно сам контейнер, а кнопкам у краёв
@@ -247,21 +238,6 @@ body.tr-beautify-modern.tr-beautify-radius-buttons input[type="button"],
 body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"] {
     border-radius: 6px !important;
     background-clip: padding-box !important;
-}
-
-/* --- 4.6 ПОЛЯ ВВОДА (не действуют в режиме редактирования, чтобы не конфликтовать с его автовысотой) --- */
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="text"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="password"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="email"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="search"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="url"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="number"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="date"],
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) textarea,
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) select,
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) .chzn-single,
-body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) .chzn-drop {
-    border-radius: 8px !important;
 }
 
 /* --- 4.7 ДИАЛОГОВЫЕ ОКНА --- */

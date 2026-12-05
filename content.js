@@ -60,7 +60,7 @@ function handleMouseOver(event) {
 
 // Функция динамического применения классов и конфигураций на тег body
 function applyFeatureClasses() {
-    const radiusKeys = ['radiusNav', 'radiusToolbar', 'radiusGrid', 'radiusTree', 'radiusButtons', 'radiusFields', 'radiusDialogs', 'radiusDropdowns'];
+    const radiusKeys = ['radiusToolbar', 'radiusGrid', 'radiusTree', 'radiusButtons', 'radiusDialogs', 'radiusDropdowns'];
     const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle'].concat(radiusKeys);
     
     chrome.storage.local.get(keys, (res) => {
