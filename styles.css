@@ -172,12 +172,24 @@ body.tr-beautify-modern #header .header-menu .header-menu-item-selected a {
 }
 
 /* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report ---
-   Радиус небольшой: кнопки компактные и стоят плотно, большой радиус рвёт углы */
-body.tr-beautify-modern .toolbar-button,
-body.tr-beautify-modern .content-header-button,
-body.tr-beautify-modern #contentToolbar .toolbar-button {
-    border-radius: 6px !important;
+   Кнопки идут цепочкой с разделителем border-left и одинаковым фоном #191919,
+   поэтому скругляем только крайние (классы first/last уже есть в TestRail) */
+body.tr-beautify-modern .toolbar-button {
     background-clip: padding-box !important;
+}
+
+body.tr-beautify-modern .toolbar-button-first {
+    border-radius: 6px 0 0 6px !important;
+}
+
+body.tr-beautify-modern .toolbar-button-last {
+    border-radius: 0 6px 6px 0 !important;
+}
+
+/* Одиночная кнопка в цепочке или standalone-кнопка вне цепочки */
+body.tr-beautify-modern .toolbar-button-first.toolbar-button-last,
+body.tr-beautify-modern .toolbar-button:not(.toolbar-button-first):not(.toolbar-button-last):first-child {
+    border-radius: 6px !important;
 }
 
 /* Скругляем панель инструментов над таблицей целиком */
@@ -196,16 +208,25 @@ body.tr-beautify-modern .link-dashed {
 body.tr-beautify-modern .grid {
     border-collapse: separate !important;
     border-spacing: 0 !important;
-    border-radius: 10px !important;
+    border-radius: 8px !important;
     overflow: hidden !important;
 }
 
 /* Углы шапки таблицы под общий радиус корпуса */
 body.tr-beautify-modern .grid th:first-child {
-    border-top-left-radius: 10px !important;
+    border-top-left-radius: 8px !important;
 }
 body.tr-beautify-modern .grid th:last-child {
-    border-top-right-radius: 10px !important;
+    border-top-right-radius: 8px !important;
+}
+
+/* Блочные обёртки таблиц и панелей в теме имеют радиус 4px — наращиваем */
+body.tr-beautify-modern .grid-frame {
+    border-radius: 8px !important;
+}
+
+body.tr-beautify-modern #groupTreeContainer {
+    border-radius: 0 0 8px 8px !important;
 }
 
 /* Ссылки внутри строк таблиц */
