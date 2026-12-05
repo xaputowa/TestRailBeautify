@@ -15,21 +15,11 @@ function handleMouseOver(event) {
     if (isCaseTitlesActive) {
         const caseLink = target.closest('a[href*="/cases/view/"], a[href*="/tests/view/"]');
         if (caseLink) {
-            const titleElement = caseLink.querySelector('.title') || caseLink.querySelector('span') || caseLink;
-            
-            if (titleElement && (target === titleElement || titleElement.contains(target))) {
-                const pureTitle = titleElement.textContent.trim();
+            if (!caseLink.hasAttribute('title')) {
+                const titleElement = caseLink.querySelector('.title') || caseLink.querySelector('span') || caseLink;
 
-                if (pureTitle && !titleElement.hasAttribute('title')) {
-                    titleElement.setAttribute('title', pureTitle);
-
-                    if (caseLink !== titleElement) {
-                        caseLink.removeAttribute('title');
-                    }
-
-                    titleElement.addEventListener('mouseleave', () => {
-                        titleElement.removeAttribute('title');
-                    }, { once: true });
+                if (titleElement && (target === titleElement || titleElement.contains(target))) {
+                    showNativeTooltip(titleElement, titleElement.textContent.trim());
                 }
             }
             return; // Выходим, если это был кейс
@@ -39,23 +29,22 @@ function handleMouseOver(event) {
     // 2. ПРОВЕРКА ДЛЯ БОКОВОГО ДЕРЕВА ПАПОК (Тогл: Подсказки в дереве папок)
     if (isTreeTitlesActive) {
         const treeLink = target.closest('#groupTree a, .caseDroppable, .jstree-clicked, [class*="jstree"] > a');
-        if (treeLink) {
+        if (treeLink && !treeLink.hasAttribute('title')) {
             const treeElement = treeLink.querySelector('span[id^="sectionNameAlt-"]') || treeLink.querySelector('span') || treeLink;
-            const pureTreeTitle = treeElement.textContent.trim();
-
-            if (pureTreeTitle && !treeElement.hasAttribute('title')) {
-                treeElement.setAttribute('title', pureTreeTitle);
-
-                if (treeLink !== treeElement) {
-                    treeLink.removeAttribute('title');
-                }
-
-                treeElement.addEventListener('mouseleave', () => {
-                    treeElement.removeAttribute('title');
-                }, { once: true });
-            }
+            showNativeTooltip(treeElement, treeElement.textContent.trim());
         }
     }
+}
+
+// Добавляет нативную подсказку title, не затирая уже существующую, и снимает её при уходе курсора
+function showNativeTooltip(element, text) {
+    if (!element || !text || element.hasAttribute('title')) return;
+
+    element.setAttribute('title', text);
+
+    element.addEventListener('mouseleave', () => {
+        element.removeAttribute('title');
+    }, { once: true });
 }
 
 // Функция динамического применения классов и конфигураций на тег body
@@ -73,7 +62,6 @@ function applyFeatureClasses() {
             document.body.classList.remove('tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc');
             isCaseTitlesActive = false;
             isTreeTitlesActive = false;
-            console.log("💤 TestRailBeautify: Расширение полностью отключено.");
             return;
         }
 
@@ -91,7 +79,6 @@ function applyFeatureClasses() {
         isCaseTitlesActive = res.caseTitles !== false;
         isTreeTitlesActive = res.treeTitles !== false;
 
-        console.log("🚀 TestRailBeautify: Конфигурация фич успешно обновлена!");
     });
 }
 
@@ -111,6 +98,13 @@ function init() {
     // Слушаем сигналы от всплывающего popup-меню для мгновенного переключения «на лету»
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (message.action === "updateStyles") {
+            applyFeatureClasses();
+        }
+    });
+
+    // Синхронизируем настройки во всех открытых вкладках TestRail, а не только в активной
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local') {
             applyFeatureClasses();
         }
     });
