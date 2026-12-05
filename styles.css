@@ -236,7 +236,7 @@ body.tr-beautify-modern.tr-beautify-radius-buttons .button-small,
 body.tr-beautify-modern.tr-beautify-radius-buttons button,
 body.tr-beautify-modern.tr-beautify-radius-buttons input[type="button"],
 body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"] {
-    border-radius: 6px !important;
+    border-radius: 10px !important;
     background-clip: padding-box !important;
 }
 
