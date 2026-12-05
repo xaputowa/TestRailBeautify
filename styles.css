@@ -162,7 +162,63 @@ body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
 /* 4. ФИЧА: СОВРЕМЕННЫЙ СТИЛЬ (СКРУГЛЕНИЯ И МЯГКИЕ ТЕНИ)
    ========================================================================= */
 
-/* Кнопки: мягкие скругления и аккуратная подсветка при наведении */
+/* --- 4.1 ВЕРХНЯЯ НАВИГАЦИЯ (шапка): пункты меню как скруглённые "пилюли" --- */
+body.tr-beautify-modern #header .header-menu a {
+    border-radius: 8px !important;
+}
+
+body.tr-beautify-modern #header .header-menu .header-menu-item-selected a {
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report --- */
+body.tr-beautify-modern .toolbar-button,
+body.tr-beautify-modern .content-header-button,
+body.tr-beautify-modern #contentToolbar .toolbar-button {
+    border-radius: 8px !important;
+}
+
+/* Скругляем панель инструментов над таблицей целиком */
+body.tr-beautify-modern #contentToolbar,
+body.tr-beautify-modern #contentSticky {
+    border-radius: 8px !important;
+}
+
+/* Пункты меню Columns / Group / Filter */
+body.tr-beautify-modern .toolbar-menu-item a,
+body.tr-beautify-modern .link-dashed {
+    border-radius: 6px !important;
+}
+
+/* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус --- */
+body.tr-beautify-modern .grid {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+/* Углы шапки таблицы под общий радиус корпуса */
+body.tr-beautify-modern .grid th:first-child {
+    border-top-left-radius: 10px !important;
+}
+body.tr-beautify-modern .grid th:last-child {
+    border-top-right-radius: 10px !important;
+}
+
+/* Ссылки внутри строк таблиц */
+body.tr-beautify-modern .grid a,
+body.tr-beautify-modern .caseRow a,
+body.tr-beautify-modern .groupLink {
+    border-radius: 6px !important;
+}
+
+/* --- 4.4 САЙДБАР (дерево папок) --- */
+body.tr-beautify-modern #groupTree a {
+    border-radius: 6px !important;
+}
+
+/* --- 4.5 КНОПКИ (в том числе в диалогах и "Add Test Case") --- */
 body.tr-beautify-modern .button,
 body.tr-beautify-modern .button-small,
 body.tr-beautify-modern button,
@@ -171,32 +227,33 @@ body.tr-beautify-modern input[type="submit"] {
     border-radius: 8px !important;
 }
 
-/* Поля ввода: текстовые, пароль, поиск, даты, textarea и select */
-body.tr-beautify-modern input[type="text"],
-body.tr-beautify-modern input[type="password"],
-body.tr-beautify-modern input[type="email"],
-body.tr-beautify-modern input[type="search"],
-body.tr-beautify-modern input[type="url"],
-body.tr-beautify-modern input[type="number"],
-body.tr-beautify-modern input[type="date"],
-body.tr-beautify-modern textarea,
-body.tr-beautify-modern select {
+/* --- 4.6 ПОЛЯ ВВОДА (не действуют в режиме редактирования, чтобы не конфликтовать с его автовысотой) --- */
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="text"],
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="password"],
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="email"],
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="search"],
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="url"],
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="number"],
+body.tr-beautify-modern:not(.tr-beautify-edit) input[type="date"],
+body.tr-beautify-modern:not(.tr-beautify-edit) textarea,
+body.tr-beautify-modern:not(.tr-beautify-edit) select,
+body.tr-beautify-modern:not(.tr-beautify-edit) .chzn-single,
+body.tr-beautify-modern:not(.tr-beautify-edit) .chzn-drop {
     border-radius: 8px !important;
 }
 
-/* Диалоговые окна: скругление корпуса и мягкая глубокая тень вместо плоской рамки */
+/* --- 4.7 ДИАЛОГОВЫЕ ОКНА --- */
 body.tr-beautify-modern .dialog {
     border-radius: 12px !important;
     overflow: hidden !important;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* Заголовок диалога: скругляем только верхние углы */
 body.tr-beautify-modern .dialog-title {
     border-radius: 12px 12px 0 0 !important;
 }
 
-/* Выпадающие меню (dropdown): скруглённый контейнер и мягкая тень */
+/* --- 4.8 ВЫПАДАЮЩИЕ МЕНЮ (dropdown) --- */
 body.tr-beautify-modern .dropdown-menu,
 body.tr-beautify-modern .dropdown-menu-grouped {
     border-radius: 10px !important;
@@ -204,22 +261,7 @@ body.tr-beautify-modern .dropdown-menu-grouped {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* Дерево папок: скругляем строки узлов для мягкого вида */
-body.tr-beautify-modern #groupTree a {
-    border-radius: 6px !important;
-}
-
-/* Строки таблиц (каталог кейсов, раны): скругляем выделение строки через box-shadow не трогаем,
-   но мягко скругляем вложенные интерактивные элементы */
-body.tr-beautify-modern .grid a,
-body.tr-beautify-modern .caseRow a,
-body.tr-beautify-modern .groupLink,
-body.tr-beautify-modern .toolbar-dropdown,
-body.tr-beautify-modern .toolbar .button {
-    border-radius: 6px !important;
-}
-
-/* Тёмная тема: тени глубже для контраста на тёмном фоне */
+/* --- 4.9 ТЁМНАЯ ТЕМА: глубже тени для контраста --- */
 body.dark.tr-beautify-modern .dialog {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
 }
