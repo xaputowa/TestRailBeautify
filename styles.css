@@ -172,24 +172,12 @@ body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu .header-menu
 }
 
 /* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report ---
-   Кнопки идут цепочкой с разделителем border-left и одинаковым фоном #191919,
-   поэтому скругляем только крайние (классы first/last уже есть в TestRail) */
+   Скругляем все кнопки одинаково: классы toolbar-button-first/last в TestRail
+   не совпадают с визуальными краями (кнопки выровнены float'ами), а фон у всех
+   кнопок одинаковый, поэтому стыки при малом радиусе выглядят аккуратно */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button {
-    background-clip: padding-box !important;
-}
-
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button-first {
-    border-radius: 6px 0 0 6px !important;
-}
-
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button-last {
-    border-radius: 0 6px 6px 0 !important;
-}
-
-/* Одиночная кнопка в цепочке или standalone-кнопка вне цепочки */
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button-first.toolbar-button-last,
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button:not(.toolbar-button-first):not(.toolbar-button-last):first-child {
     border-radius: 6px !important;
+    background-clip: padding-box !important;
 }
 
 /* Скругляем панель инструментов над таблицей целиком */
