@@ -157,3 +157,74 @@ body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
     max-height: none !important;
     overflow: visible !important;
 }
+
+
+/* 4. ФИЧА: СОВРЕМЕННЫЙ СТИЛЬ (СКРУГЛЕНИЯ И МЯГКИЕ ТЕНИ)
+   ========================================================================= */
+
+/* Кнопки: мягкие скругления и аккуратная подсветка при наведении */
+body.tr-beautify-modern .button,
+body.tr-beautify-modern .button-small,
+body.tr-beautify-modern button,
+body.tr-beautify-modern input[type="button"],
+body.tr-beautify-modern input[type="submit"] {
+    border-radius: 8px !important;
+}
+
+/* Поля ввода: текстовые, пароль, поиск, даты, textarea и select */
+body.tr-beautify-modern input[type="text"],
+body.tr-beautify-modern input[type="password"],
+body.tr-beautify-modern input[type="email"],
+body.tr-beautify-modern input[type="search"],
+body.tr-beautify-modern input[type="url"],
+body.tr-beautify-modern input[type="number"],
+body.tr-beautify-modern input[type="date"],
+body.tr-beautify-modern textarea,
+body.tr-beautify-modern select {
+    border-radius: 8px !important;
+}
+
+/* Диалоговые окна: скругление корпуса и мягкая глубокая тень вместо плоской рамки */
+body.tr-beautify-modern .dialog {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Заголовок диалога: скругляем только верхние углы */
+body.tr-beautify-modern .dialog-title {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Выпадающие меню (dropdown): скруглённый контейнер и мягкая тень */
+body.tr-beautify-modern .dropdown-menu,
+body.tr-beautify-modern .dropdown-menu-grouped {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Дерево папок: скругляем строки узлов для мягкого вида */
+body.tr-beautify-modern #groupTree a {
+    border-radius: 6px !important;
+}
+
+/* Строки таблиц (каталог кейсов, раны): скругляем выделение строки через box-shadow не трогаем,
+   но мягко скругляем вложенные интерактивные элементы */
+body.tr-beautify-modern .grid a,
+body.tr-beautify-modern .caseRow a,
+body.tr-beautify-modern .groupLink,
+body.tr-beautify-modern .toolbar-dropdown,
+body.tr-beautify-modern .toolbar .button {
+    border-radius: 6px !important;
+}
+
+/* Тёмная тема: тени глубже для контраста на тёмном фоне */
+body.dark.tr-beautify-modern .dialog {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.dark.tr-beautify-modern .dropdown-menu,
+body.dark.tr-beautify-modern .dropdown-menu-grouped {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}

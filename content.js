@@ -60,7 +60,7 @@ function handleMouseOver(event) {
 
 // Функция динамического применения классов и конфигураций на тег body
 function applyFeatureClasses() {
-    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode'];
+    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle'];
     
     chrome.storage.local.get(keys, (res) => {
         if (!document.body) return;
@@ -70,7 +70,7 @@ function applyFeatureClasses() {
 
         // Если расширение выключено — полностью очищаем body и выключаем все скрипты
         if (!isMainActive) {
-            document.body.classList.remove('tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc');
+            document.body.classList.remove('tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc', 'tr-beautify-modern');
             isCaseTitlesActive = false;
             isTreeTitlesActive = false;
             console.log("💤 TestRailBeautify: Расширение полностью отключено.");
@@ -86,6 +86,9 @@ function applyFeatureClasses() {
 
         if (res.folderDesc !== false) document.body.classList.add('tr-beautify-folder-desc');
         else document.body.classList.remove('tr-beautify-folder-desc');
+
+        if (res.modernStyle !== false) document.body.classList.add('tr-beautify-modern');
+        else document.body.classList.remove('tr-beautify-modern');
 
         // Независимо управляем активностью JS-подсказок
         isCaseTitlesActive = res.caseTitles !== false;
