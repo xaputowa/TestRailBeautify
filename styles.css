@@ -180,12 +180,6 @@ body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button {
     background-clip: padding-box !important;
 }
 
-/* Скругляем панель инструментов над таблицей целиком */
-body.tr-beautify-modern.tr-beautify-radius-toolbar #contentToolbar,
-body.tr-beautify-modern.tr-beautify-radius-toolbar #contentSticky {
-    border-radius: 8px !important;
-}
-
 /* Пункты меню Columns / Group / Filter */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item a,
 body.tr-beautify-modern.tr-beautify-radius-toolbar .link-dashed {
@@ -199,21 +193,24 @@ body.tr-beautify-modern.tr-beautify-radius-grid .grid {
     border-radius: 8px !important;
 }
 
-/* Углы шапки таблицы под общий радиус корпуса */
-body.tr-beautify-modern.tr-beautify-radius-grid .grid th:first-child {
+/* Углы шапки и первого ряда под общий радиус: фон ячеек не должен вылезать за углы корпуса */
+body.tr-beautify-modern.tr-beautify-radius-grid .grid th:first-child,
+body.tr-beautify-modern.tr-beautify-radius-grid .grid tr:first-child td:first-child {
     border-top-left-radius: 8px !important;
 }
-body.tr-beautify-modern.tr-beautify-radius-grid .grid th:last-child {
+body.tr-beautify-modern.tr-beautify-radius-grid .grid th:last-child,
+body.tr-beautify-modern.tr-beautify-radius-grid .grid tr:first-child td:last-child {
     border-top-right-radius: 8px !important;
 }
 
-/* Блочные обёртки таблиц и панелей в теме имеют радиус 4px — наращиваем */
+/* Блочные обёртки таблиц в теме имеют радиус 4px — наращиваем */
 body.tr-beautify-modern.tr-beautify-radius-grid .grid-frame {
     border-radius: 8px !important;
 }
 
+/* Углы контейнера дерева под общий радиус */
 body.tr-beautify-modern.tr-beautify-radius-tree #groupTreeContainer {
-    border-radius: 0 0 8px 8px !important;
+    border-radius: 8px !important;
 }
 
 /* Ссылки внутри строк таблиц */
