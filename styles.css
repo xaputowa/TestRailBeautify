@@ -286,6 +286,14 @@ body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
+/* Тело диалога: у нативного .dialog-body есть собственный радиус — из-за него
+   у стыка с шапкой в углу просвечивает фон контейнера («скругление, а за ним фон»).
+   Единственный источник скругления — контейнер .dialog, который обрезает всё
+   содержимое своим overflow: hidden */
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-body {
+    border-radius: 0 !important;
+}
+
 /* --- 4.8 ВЫПАДАЮЩИЕ МЕНЮ (dropdown) --- */
 body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu,
 body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
