@@ -163,133 +163,133 @@ body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
    ========================================================================= */
 
 /* --- 4.1 ВЕРХНЯЯ НАВИГАЦИЯ (шапка): пункты меню как скруглённые "пилюли" --- */
-body.tr-beautify-modern #header .header-menu a {
+body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu a {
     border-radius: 8px !important;
 }
 
-body.tr-beautify-modern #header .header-menu .header-menu-item-selected a {
+body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu .header-menu-item-selected a {
     border-radius: 8px 8px 0 0 !important;
 }
 
 /* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report ---
    Кнопки идут цепочкой с разделителем border-left и одинаковым фоном #191919,
    поэтому скругляем только крайние (классы first/last уже есть в TestRail) */
-body.tr-beautify-modern .toolbar-button {
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button {
     background-clip: padding-box !important;
 }
 
-body.tr-beautify-modern .toolbar-button-first {
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button-first {
     border-radius: 6px 0 0 6px !important;
 }
 
-body.tr-beautify-modern .toolbar-button-last {
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button-last {
     border-radius: 0 6px 6px 0 !important;
 }
 
 /* Одиночная кнопка в цепочке или standalone-кнопка вне цепочки */
-body.tr-beautify-modern .toolbar-button-first.toolbar-button-last,
-body.tr-beautify-modern .toolbar-button:not(.toolbar-button-first):not(.toolbar-button-last):first-child {
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button-first.toolbar-button-last,
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button:not(.toolbar-button-first):not(.toolbar-button-last):first-child {
     border-radius: 6px !important;
 }
 
 /* Скругляем панель инструментов над таблицей целиком */
-body.tr-beautify-modern #contentToolbar,
-body.tr-beautify-modern #contentSticky {
+body.tr-beautify-modern.tr-beautify-radius-toolbar #contentToolbar,
+body.tr-beautify-modern.tr-beautify-radius-toolbar #contentSticky {
     border-radius: 8px !important;
 }
 
 /* Пункты меню Columns / Group / Filter */
-body.tr-beautify-modern .toolbar-menu-item a,
-body.tr-beautify-modern .link-dashed {
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item a,
+body.tr-beautify-modern.tr-beautify-radius-toolbar .link-dashed {
     border-radius: 6px !important;
 }
 
 /* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус ---
    Только радиус: не меняем border-collapse/overflow, чтобы не ломать
    вёрстку строк TestRail (копирование кейса, обрезка текста) */
-body.tr-beautify-modern .grid {
+body.tr-beautify-modern.tr-beautify-radius-grid .grid {
     border-radius: 8px !important;
 }
 
 /* Углы шапки таблицы под общий радиус корпуса */
-body.tr-beautify-modern .grid th:first-child {
+body.tr-beautify-modern.tr-beautify-radius-grid .grid th:first-child {
     border-top-left-radius: 8px !important;
 }
-body.tr-beautify-modern .grid th:last-child {
+body.tr-beautify-modern.tr-beautify-radius-grid .grid th:last-child {
     border-top-right-radius: 8px !important;
 }
 
 /* Блочные обёртки таблиц и панелей в теме имеют радиус 4px — наращиваем */
-body.tr-beautify-modern .grid-frame {
+body.tr-beautify-modern.tr-beautify-radius-grid .grid-frame {
     border-radius: 8px !important;
 }
 
-body.tr-beautify-modern #groupTreeContainer {
+body.tr-beautify-modern.tr-beautify-radius-tree #groupTreeContainer {
     border-radius: 0 0 8px 8px !important;
 }
 
 /* Ссылки внутри строк таблиц */
-body.tr-beautify-modern .grid a,
-body.tr-beautify-modern .caseRow a,
-body.tr-beautify-modern .groupLink {
+body.tr-beautify-modern.tr-beautify-radius-grid .grid a,
+body.tr-beautify-modern.tr-beautify-radius-grid .caseRow a,
+body.tr-beautify-modern.tr-beautify-radius-grid .groupLink {
     border-radius: 6px !important;
 }
 
 /* --- 4.4 САЙДБАР (дерево папок) --- */
-body.tr-beautify-modern #groupTree a {
+body.tr-beautify-modern.tr-beautify-radius-tree #groupTree a {
     border-radius: 6px !important;
 }
 
 /* --- 4.5 КНОПКИ (в том числе в диалогах и "Add Test Case") --- */
-body.tr-beautify-modern .button,
-body.tr-beautify-modern .button-small,
-body.tr-beautify-modern button,
-body.tr-beautify-modern input[type="button"],
-body.tr-beautify-modern input[type="submit"] {
+body.tr-beautify-modern.tr-beautify-radius-buttons .button,
+body.tr-beautify-modern.tr-beautify-radius-buttons .button-small,
+body.tr-beautify-modern.tr-beautify-radius-buttons button,
+body.tr-beautify-modern.tr-beautify-radius-buttons input[type="button"],
+body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"] {
     border-radius: 6px !important;
     background-clip: padding-box !important;
 }
 
 /* --- 4.6 ПОЛЯ ВВОДА (не действуют в режиме редактирования, чтобы не конфликтовать с его автовысотой) --- */
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="text"],
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="password"],
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="email"],
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="search"],
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="url"],
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="number"],
-body.tr-beautify-modern:not(.tr-beautify-edit) input[type="date"],
-body.tr-beautify-modern:not(.tr-beautify-edit) textarea,
-body.tr-beautify-modern:not(.tr-beautify-edit) select,
-body.tr-beautify-modern:not(.tr-beautify-edit) .chzn-single,
-body.tr-beautify-modern:not(.tr-beautify-edit) .chzn-drop {
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="text"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="password"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="email"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="search"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="url"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="number"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) input[type="date"],
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) textarea,
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) select,
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) .chzn-single,
+body.tr-beautify-modern.tr-beautify-radius-fields:not(.tr-beautify-edit) .chzn-drop {
     border-radius: 8px !important;
 }
 
 /* --- 4.7 ДИАЛОГОВЫЕ ОКНА --- */
-body.tr-beautify-modern .dialog {
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
     border-radius: 12px !important;
     overflow: hidden !important;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
-body.tr-beautify-modern .dialog-title {
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-title {
     border-radius: 12px 12px 0 0 !important;
 }
 
 /* --- 4.8 ВЫПАДАЮЩИЕ МЕНЮ (dropdown) --- */
-body.tr-beautify-modern .dropdown-menu,
-body.tr-beautify-modern .dropdown-menu-grouped {
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
     border-radius: 10px !important;
     overflow: hidden !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
 
 /* --- 4.9 ТЁМНАЯ ТЕМА: глубже тени для контраста --- */
-body.dark.tr-beautify-modern .dialog {
+body.dark.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
 }
 
-body.dark.tr-beautify-modern .dropdown-menu,
-body.dark.tr-beautify-modern .dropdown-menu-grouped {
+body.dark.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu,
+body.dark.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
 }

@@ -60,7 +60,8 @@ function handleMouseOver(event) {
 
 // Функция динамического применения классов и конфигураций на тег body
 function applyFeatureClasses() {
-    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle'];
+    const radiusKeys = ['radiusNav', 'radiusToolbar', 'radiusGrid', 'radiusTree', 'radiusButtons', 'radiusFields', 'radiusDialogs', 'radiusDropdowns'];
+    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle'].concat(radiusKeys);
     
     chrome.storage.local.get(keys, (res) => {
         if (!document.body) return;
@@ -70,7 +71,9 @@ function applyFeatureClasses() {
 
         // Если расширение выключено — полностью очищаем body и выключаем все скрипты
         if (!isMainActive) {
-            document.body.classList.remove('tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc', 'tr-beautify-modern');
+            const offClasses = ['tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc', 'tr-beautify-modern'];
+            radiusKeys.forEach(key => offClasses.push('tr-beautify-radius-' + key.slice(7).toLowerCase()));
+            document.body.classList.remove(...offClasses);
             isCaseTitlesActive = false;
             isTreeTitlesActive = false;
             console.log("💤 TestRailBeautify: Расширение полностью отключено.");
@@ -87,8 +90,18 @@ function applyFeatureClasses() {
         if (res.folderDesc !== false) document.body.classList.add('tr-beautify-folder-desc');
         else document.body.classList.remove('tr-beautify-folder-desc');
 
-        if (res.modernStyle !== false) document.body.classList.add('tr-beautify-modern');
-        else document.body.classList.remove('tr-beautify-modern');
+        if (res.modernStyle !== false) {
+            document.body.classList.add('tr-beautify-modern');
+            radiusKeys.forEach(key => {
+                const cls = 'tr-beautify-radius-' + key.slice(7).toLowerCase();
+                if (res[key] !== false) document.body.classList.add(cls);
+                else document.body.classList.remove(cls);
+            });
+        } else {
+            const offClasses = ['tr-beautify-modern'];
+            radiusKeys.forEach(key => offClasses.push('tr-beautify-radius-' + key.slice(7).toLowerCase()));
+            document.body.classList.remove(...offClasses);
+        }
 
         // Независимо управляем активностью JS-подсказок
         isCaseTitlesActive = res.caseTitles !== false;
