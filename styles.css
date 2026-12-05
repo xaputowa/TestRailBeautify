@@ -230,12 +230,14 @@ body.tr-beautify-modern.tr-beautify-radius-tree #groupTree a {
     border-radius: 6px !important;
 }
 
-/* --- 4.5 КНОПКИ (в том числе в диалогах и "Add Test Case") --- */
+/* --- 4.5 КНОПКИ (в том числе в диалогах, "Add Test Case" и кнопки сайдбара) --- */
 body.tr-beautify-modern.tr-beautify-radius-buttons .button,
 body.tr-beautify-modern.tr-beautify-radius-buttons .button-small,
 body.tr-beautify-modern.tr-beautify-radius-buttons button,
 body.tr-beautify-modern.tr-beautify-radius-buttons input[type="button"],
-body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"] {
+body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"],
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button,
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button-disabled {
     border-radius: 10px !important;
     background-clip: padding-box !important;
 }
