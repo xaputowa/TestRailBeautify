@@ -72,7 +72,7 @@ function applyFeatureClasses() {
         // Если расширение выключено — полностью очищаем body и выключаем все скрипты
         if (!isMainActive) {
             const offClasses = ['tr-beautify-steps', 'tr-beautify-edit', 'tr-beautify-folder-desc', 'tr-beautify-modern'];
-            radiusKeys.forEach(key => offClasses.push('tr-beautify-radius-' + key.slice(7).toLowerCase()));
+            radiusKeys.forEach(key => offClasses.push('tr-beautify-radius-' + key.slice(6).toLowerCase()));
             document.body.classList.remove(...offClasses);
             isCaseTitlesActive = false;
             isTreeTitlesActive = false;
@@ -93,13 +93,13 @@ function applyFeatureClasses() {
         if (res.modernStyle !== false) {
             document.body.classList.add('tr-beautify-modern');
             radiusKeys.forEach(key => {
-                const cls = 'tr-beautify-radius-' + key.slice(7).toLowerCase();
+                const cls = 'tr-beautify-radius-' + key.slice(6).toLowerCase();
                 if (res[key] !== false) document.body.classList.add(cls);
                 else document.body.classList.remove(cls);
             });
         } else {
             const offClasses = ['tr-beautify-modern'];
-            radiusKeys.forEach(key => offClasses.push('tr-beautify-radius-' + key.slice(7).toLowerCase()));
+            radiusKeys.forEach(key => offClasses.push('tr-beautify-radius-' + key.slice(6).toLowerCase()));
             document.body.classList.remove(...offClasses);
         }
 
