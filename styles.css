@@ -295,6 +295,22 @@ body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
 
+/* Пункты меню: скругляем зону подсветки при наведении */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu a,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped a {
+    border-radius: 6px !important;
+}
+
+/* Маленькие иконочные кнопки (OK / Cancel в дропдаунах и инлайн-формах):
+   радиус мельче основных кнопок, чтобы не превращать их в пилюли */
+body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-accept,
+body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-cancel,
+body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-close,
+body.tr-beautify-modern.tr-beautify-radius-buttons .form-inline .cancel {
+    border-radius: 6px !important;
+    background-clip: padding-box !important;
+}
+
 /* --- 4.9 ТЁМНАЯ ТЕМА: глубже тени для контраста --- */
 body.dark.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
