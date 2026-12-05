@@ -180,7 +180,9 @@ body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button {
     background-clip: padding-box !important;
 }
 
-/* Пункты меню Columns / Group / Filter */
+/* Строка Sort / Filter: контейнер и пункты под общий радиус */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu,
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item,
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item a,
 body.tr-beautify-modern.tr-beautify-radius-toolbar .link-dashed {
     border-radius: 6px !important;
