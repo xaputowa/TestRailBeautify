@@ -171,11 +171,13 @@ body.tr-beautify-modern #header .header-menu .header-menu-item-selected a {
     border-radius: 8px 8px 0 0 !important;
 }
 
-/* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report --- */
+/* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report ---
+   Радиус небольшой: кнопки компактные и стоят плотно, большой радиус рвёт углы */
 body.tr-beautify-modern .toolbar-button,
 body.tr-beautify-modern .content-header-button,
 body.tr-beautify-modern #contentToolbar .toolbar-button {
-    border-radius: 8px !important;
+    border-radius: 6px !important;
+    background-clip: padding-box !important;
 }
 
 /* Скругляем панель инструментов над таблицей целиком */
@@ -224,7 +226,8 @@ body.tr-beautify-modern .button-small,
 body.tr-beautify-modern button,
 body.tr-beautify-modern input[type="button"],
 body.tr-beautify-modern input[type="submit"] {
-    border-radius: 8px !important;
+    border-radius: 6px !important;
+    background-clip: padding-box !important;
 }
 
 /* --- 4.6 ПОЛЯ ВВОДА (не действуют в режиме редактирования, чтобы не конфликтовать с его автовысотой) --- */
