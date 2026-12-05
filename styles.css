@@ -383,3 +383,47 @@ body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
 body.tr-beautify-modern ::-webkit-scrollbar-corner {
     background: transparent !important;
 }
+
+/* ==========================================================================
+   5. ЭФФЕКТЫ СОВРЕМЕННОГО СТИЛЯ (без отдельных тоглов)
+   ========================================================================= */
+
+/* --- 5.1 Плавные переходы на элементах, которые меняют фон/цвет при наведении.
+   Уважаем prefers-reduced-motion: при системной настройке «меньше движения»
+   переходы не включаются --- */
+@media (prefers-reduced-motion: no-preference) {
+    body.tr-beautify-modern .toolbar,
+    body.tr-beautify-modern .toolbar .toolbar-button,
+    body.tr-beautify-modern .button,
+    body.tr-beautify-modern .button-small,
+    body.tr-beautify-modern button,
+    body.tr-beautify-modern .sidebar-button,
+    body.tr-beautify-modern .dropdown-menu a,
+    body.tr-beautify-modern .dropdown-menu-grouped a,
+    body.tr-beautify-modern #groupTree a,
+    body.tr-beautify-modern .grid tr {
+        transition: background-color 0.15s ease, border-color 0.15s ease,
+            color 0.15s ease, box-shadow 0.15s ease !important;
+    }
+}
+
+/* --- 5.2 Подсветка строк таблицы при наведении: вместо нативного затемнения
+   до #111 — деликатное осветление строки --- */
+body.dark.tr-beautify-modern .grid tr:hover,
+body.classic.tr-beautify-modern .grid tr:hover {
+    background: #212121 !important;
+}
+
+body.modern.tr-beautify-modern .grid tr:hover,
+body.light.tr-beautify-modern .grid tr:hover {
+    background: #eef4f9 !important;
+}
+
+/* --- 5.3 Подсветка пункта дерева папок: та же голубая подложка, но мягче —
+   без рамки и с нашим радиусом пунктов (6px). Рамку не убираем, а делаем
+   прозрачной, чтобы не менять геометрию элемента --- */
+body.tr-beautify-modern #groupTree .jstree-hovered {
+    background: rgba(125, 171, 203, 0.22) !important;
+    border-color: transparent !important;
+    border-radius: 6px !important;
+}
