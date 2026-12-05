@@ -171,18 +171,24 @@ body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu .header-menu
     border-radius: 8px 8px 0 0 !important;
 }
 
-/* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): кнопки Edit / Test Run / Report ---
-   Скругляем все кнопки одинаково: классы toolbar-button-first/last в TestRail
-   не совпадают с визуальными краями (кнопки выровнены float'ами), а фон у всех
-   кнопок одинаковый, поэтому стыки при малом радиусе выглядят аккуратно */
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button {
+/* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): ленты кнопок Edit / Test Run / Report и др.
+   Кнопки сшиты в ленту с разделителями border-left — скруглять их по отдельности
+   нельзя (стыки становятся неровными). Вместо этого скругляем ленту как единый
+   блок: контейнер с overflow:hidden обрезает края ленты дугой, стыки внутри
+   остаются ровными, как в нативной вёрстке TestRail */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar.content-header-toolbar,
+body.tr-beautify-modern.tr-beautify-radius-toolbar #contentToolbar {
+    border-radius: 6px !important;
+    overflow: hidden !important;
+}
+
+/* Отдельно стоящие кнопки вне лент (например, Columns) */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button:not(.toolbar-button-first):not(.toolbar-button-last):first-child {
     border-radius: 6px !important;
     background-clip: padding-box !important;
 }
 
-/* Строка Sort / Filter: контейнер и пункты под общий радиус */
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu,
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item,
+/* Строка Sort / Filter: пункты под общий радиус */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item a,
 body.tr-beautify-modern.tr-beautify-radius-toolbar .link-dashed {
     border-radius: 6px !important;
