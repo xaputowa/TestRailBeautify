@@ -277,14 +277,13 @@ body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button-disabled {
 }
 
 /* --- 4.7 ДИАЛОГОВЫЕ ОКНА --- */
+/* Радиус задаётся только контейнеру: заголовок и футер обрезаются его
+   overflow: hidden. Отдельный радиус на .dialog-title даёт вторую кривую
+   и артефакт двойного скругления по углам */
 body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
     border-radius: 14px !important;
     overflow: hidden !important;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
-}
-
-body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-title {
-    border-radius: 14px 14px 0 0 !important;
 }
 
 /* --- 4.8 ВЫПАДАЮЩИЕ МЕНЮ (dropdown) --- */
