@@ -171,34 +171,33 @@ body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu .header-menu
     border-radius: 8px 8px 0 0 !important;
 }
 
-/* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): ленты кнопок Edit / Test Run / Report и др.
-   Лента сшита из кнопок с разделителями border-left, середина остаётся квадратной.
-   Кнопки выровнены float'ами вправо, поэтому первая в DOM кнопка — визуально
-   правый край ленты, последняя в DOM — визуально левый край. Классы
-   toolbar-button-first/last TestRail не соответствуют визуальным краям, поэтому
-   используем :first-of-type / :last-of-type по позиции в DOM */
+/* --- 4.2 ПАНЕЛИ КНОПОК (.toolbar: content-header-toolbar, #contentToolbar и др.)
+   Рамка и фон ленты находятся на контейнере .toolbar, а кнопки лишь перекрывают
+   его фон того же цвета, поэтому скруглять нужно сам контейнер, а кнопкам у краёв
+   подгонять фон под его форму. Кнопки выровнены float'ами вправо, поэтому первая
+   в DOM кнопка — визуально правый край ленты, последняя в DOM — визуально левый.
+   Классы toolbar-button-first/last TestRail не соответствуют визуальным краям,
+   поэтому используем :first-of-type / :last-of-type по позиции в DOM */
 
-/* Визуально правая кнопка ленты: скругляем только справа */
-body.tr-beautify-modern.tr-beautify-radius-toolbar a.toolbar-button:first-of-type {
-    border-radius: 0 6px 6px 0 !important;
-    background-clip: padding-box !important;
+/* Корпус ленты: рамка и фон скругляются контейнером (включая левый край у Sort/Filter) */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar {
+    border-radius: 6px !important;
 }
 
-/* Визуально левая кнопка ленты: скругляем только слева */
-body.tr-beautify-modern.tr-beautify-radius-toolbar a.toolbar-button:last-of-type {
-    border-radius: 6px 0 0 6px !important;
-    background-clip: padding-box !important;
+/* Визуально правая кнопка ленты: фон по форме контейнера, только справа.
+   Радиус на 1px меньше контейнера, чтобы фон не вылезал за рамку */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:first-of-type {
+    border-radius: 0 5px 5px 0 !important;
+}
+
+/* Визуально левая кнопка ленты: фон по форме контейнера, только слева */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:last-of-type {
+    border-radius: 5px 0 0 5px !important;
 }
 
 /* Лента из единственной кнопки: полные углы */
-body.tr-beautify-modern.tr-beautify-radius-toolbar a.toolbar-button:first-of-type:last-of-type {
-    border-radius: 6px !important;
-}
-
-/* Строка Sort / Filter: пункты под общий радиус */
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-menu-item a,
-body.tr-beautify-modern.tr-beautify-radius-toolbar .link-dashed {
-    border-radius: 6px !important;
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:first-of-type:last-of-type {
+    border-radius: 5px !important;
 }
 
 /* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус ---
