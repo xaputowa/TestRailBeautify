@@ -117,6 +117,13 @@ function init() {
             applyFeatureClasses();
         }
     });
+
+    // Синхронизируем настройки во всех открытых вкладках TestRail, а не только в активной
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local') {
+            applyFeatureClasses();
+        }
+    });
 }
 
 // Безопасный старт скрипта в зависимости от готовности DOM дерева страницы
