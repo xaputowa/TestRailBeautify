@@ -304,3 +304,34 @@ body.dark.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu,
 body.dark.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
 }
+
+/* --- 4.10 СКРОЛЛБАРЫ: тонкие, скруглённый ползунок, прозрачная дорожка --- */
+body.tr-beautify-modern {
+    scrollbar-width: thin !important;
+    scrollbar-color: #4a4a4a transparent !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-thumb {
+    background: #4a4a4a !important;
+    border-radius: 6px !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
+    background: #606060 !important;
+    background-clip: padding-box !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
