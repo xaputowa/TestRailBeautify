@@ -204,12 +204,11 @@ body.tr-beautify-modern .link-dashed {
     border-radius: 6px !important;
 }
 
-/* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус --- */
+/* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус ---
+   Только радиус: не меняем border-collapse/overflow, чтобы не ломать
+   вёрстку строк TestRail (копирование кейса, обрезка текста) */
 body.tr-beautify-modern .grid {
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
     border-radius: 8px !important;
-    overflow: hidden !important;
 }
 
 /* Углы шапки таблицы под общий радиус корпуса */
