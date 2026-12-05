@@ -172,20 +172,27 @@ body.tr-beautify-modern.tr-beautify-radius-nav #header .header-menu .header-menu
 }
 
 /* --- 4.2 ПАНЕЛЬ ЗАГОЛОВКА (content-header): ленты кнопок Edit / Test Run / Report и др.
-   Кнопки сшиты в ленту с разделителями border-left — скруглять их по отдельности
-   нельзя (стыки становятся неровными). Вместо этого скругляем ленту как единый
-   блок: контейнер с overflow:hidden обрезает края ленты дугой, стыки внутри
-   остаются ровными, как в нативной вёрстке TestRail */
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar.content-header-toolbar,
-body.tr-beautify-modern.tr-beautify-radius-toolbar #contentToolbar {
-    border-radius: 6px !important;
-    overflow: hidden !important;
+   Лента сшита из кнопок с разделителями border-left, середина остаётся квадратной.
+   Кнопки выровнены float'ами вправо, поэтому первая в DOM кнопка — визуально
+   правый край ленты, последняя в DOM — визуально левый край. Классы
+   toolbar-button-first/last TestRail не соответствуют визуальным краям, поэтому
+   используем :first-of-type / :last-of-type по позиции в DOM */
+
+/* Визуально правая кнопка ленты: скругляем только справа */
+body.tr-beautify-modern.tr-beautify-radius-toolbar a.toolbar-button:first-of-type {
+    border-radius: 0 6px 6px 0 !important;
+    background-clip: padding-box !important;
 }
 
-/* Отдельно стоящие кнопки вне лент (например, Columns) */
-body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar-button:not(.toolbar-button-first):not(.toolbar-button-last):first-child {
-    border-radius: 6px !important;
+/* Визуально левая кнопка ленты: скругляем только слева */
+body.tr-beautify-modern.tr-beautify-radius-toolbar a.toolbar-button:last-of-type {
+    border-radius: 6px 0 0 6px !important;
     background-clip: padding-box !important;
+}
+
+/* Лента из единственной кнопки: полные углы */
+body.tr-beautify-modern.tr-beautify-radius-toolbar a.toolbar-button:first-of-type:last-of-type {
+    border-radius: 6px !important;
 }
 
 /* Строка Sort / Filter: пункты под общий радиус */
