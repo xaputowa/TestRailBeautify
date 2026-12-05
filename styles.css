@@ -172,23 +172,23 @@ body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
 
 /* Корпус ленты: рамка и фон скругляются контейнером (включая левый край у Sort/Filter) */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar {
-    border-radius: 6px !important;
+    border-radius: 10px !important;
 }
 
 /* Визуально правая кнопка ленты: фон по форме контейнера, только справа.
    Радиус на 1px меньше контейнера, чтобы фон не вылезал за рамку */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:first-of-type {
-    border-radius: 0 5px 5px 0 !important;
+    border-radius: 0 9px 9px 0 !important;
 }
 
 /* Визуально левая кнопка ленты: фон по форме контейнера, только слева */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:last-of-type {
-    border-radius: 5px 0 0 5px !important;
+    border-radius: 9px 0 0 9px !important;
 }
 
 /* Лента из единственной кнопки: полные углы */
 body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:first-of-type:last-of-type {
-    border-radius: 5px !important;
+    border-radius: 9px !important;
 }
 
 /* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус ---
