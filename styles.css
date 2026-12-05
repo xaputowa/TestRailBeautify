@@ -308,6 +308,22 @@ body.tr-beautify-modern.tr-beautify-radius-dropdowns .filter-bubble {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
 
+/* Пузырь-превью по ссылке-референсу (.integration-bubble) и окно оценки (.estimate-bubble) */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .estimate-bubble {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble-header,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble-error-header {
+    border-radius: 9px 9px 0 0 !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble-footer {
+    border-radius: 0 0 9px 9px !important;
+}
+
 /* Маленькие иконочные кнопки (OK / Cancel в дропдаунах и инлайн-формах):
    радиус мельче основных кнопок, чтобы не превращать их в пилюли */
 body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-accept,
