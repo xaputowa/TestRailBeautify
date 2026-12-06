@@ -428,12 +428,19 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
 
 /* Номер шага — «бублик»: вместо заливки кольцо. Внешний размер сохраняем
    нативный (24px): 20px контент + рамка 2px с каждой стороны. Отступ текста
-   компенсируем на 2px меньше, т.к. рамка съедает 2px сверху */
+   компенсируем на 2px меньше, т.к. рамка съедает 2px сверху.
+   Радиус, padding и float задаем явно: внутри .table нативное правило
+   .table .steps .step-index-circle делает бейдж квадратным (radius 0),
+   раздувает его padding'ом 3px и прижимает вправо */
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-circle {
     width: 20px !important;
     height: 20px !important;
+    padding: 0 !important;
     background: transparent !important;
-    border: 2px solid #376789 !important;
+    border: 2px solid #7dabcb !important;
+    border-radius: 50% !important;
+    float: none !important;
+    color: #f0f0f0 !important;
 }
 
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-inner {
