@@ -395,24 +395,33 @@ body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
 }
 
 /* Таблица шагов (только просмотр кейса: без #stepsTable из режима edit):
-   радиус корпусу плюс углы ячеек первого и последнего ряда, чтобы фон
-   .step-content не вылезал за скругление */
+   радиус корпусу плюс углы ячеек. Видимый фон (#191919) несут только ячейки
+   .step-content (колонка номера прозрачная), поэтому углы навешиваем на них:
+   .step-content без .hidden-vertical — колонка описания (левый край),
+   .step-content.hidden-vertical — колонка ожидаемого результата (правый край) */
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) {
     border-radius: 12px !important;
 }
 
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td:first-child {
+/* Верхние углы: первая строка шагов */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td.step-content:not(.hidden-vertical) {
     border-top-left-radius: 12px !important;
 }
 
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td:last-child {
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td.step-content.hidden-vertical {
     border-top-right-radius: 12px !important;
 }
 
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td:first-child {
+/* Нижние углы: последняя строка шагов. Если кейс заканчивается shared-шагом,
+   за последним шагом идёт строка-подпись tr.step-last-shared (ссылка на
+   shared step) и именно она становится :last-child — для этого случая берём
+   строку перед подписью через :has() */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td.step-content:not(.hidden-vertical),
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:has(+ tr.step-last-shared) td.step-content:not(.hidden-vertical) {
     border-bottom-left-radius: 12px !important;
 }
 
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td:last-child {
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td.step-content.hidden-vertical,
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:has(+ tr.step-last-shared) td.step-content.hidden-vertical {
     border-bottom-right-radius: 12px !important;
 }
