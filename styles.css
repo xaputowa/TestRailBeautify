@@ -448,19 +448,16 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     border-top-left-radius: 12px !important;
 }
 
-/* Низ shared-блока: последняя строка перед строкой caption
-   (tr.step-last-shared). Аналогично первой строке: фон tr прозрачный,
-   полоса — на td.step-index, иначе квадратный фон tr не дает радиусу
-   сработать. Левый нижний — полоса, правый нижний — ячейка ожидаемого
-   результата */
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared-last {
-    background: transparent !important;
-}
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared-last td.step-index {
-    background-color: #191919 !important;
+/* Строка caption (tr.step-last-shared, иконка + ссылка на shared step):
+   скругляем только нижние углы — верх строки примыкает к блоку шага выше.
+   Нативная полоса border-bottom 10px #242424 съедает дугу (цвет полосы
+   совпадает с фоном страницы, и радиус проводит кривую в невидимой зоне,
+   ниже фона #191919) — убираем ее, тогда фон доставает до низа и дуга
+   видима. Левый нижний угол caption визуально закрывает полосу индексной
+   колонки блока выше */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared td {
+    border-bottom: none !important;
     border-bottom-left-radius: 12px !important;
-}
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared-last td.step-content.hidden-vertical {
     border-bottom-right-radius: 12px !important;
 }
 
