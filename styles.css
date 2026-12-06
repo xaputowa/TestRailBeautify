@@ -383,28 +383,3 @@ body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
 body.tr-beautify-modern ::-webkit-scrollbar-corner {
     background: transparent !important;
 }
-
-/* ==========================================================================
-   5. ЭФФЕКТЫ СОВРЕМЕННОГО СТИЛЯ (без отдельных тоглов)
-   ========================================================================= */
-
-/* --- 5.1 Плавные переходы на элементах, которые меняют фон/цвет при наведении.
-   Уважаем prefers-reduced-motion: при системной настройке «меньше движения»
-   переходы не включаются --- */
-@media (prefers-reduced-motion: no-preference) {
-    body.tr-beautify-modern .toolbar,
-    body.tr-beautify-modern .toolbar .toolbar-button,
-    body.tr-beautify-modern .button,
-    body.tr-beautify-modern .button-small,
-    body.tr-beautify-modern button,
-    body.tr-beautify-modern .sidebar-button,
-    body.tr-beautify-modern .dropdown-menu a,
-    body.tr-beautify-modern .dropdown-menu-grouped a,
-    body.tr-beautify-modern #groupTree a,
-    body.tr-beautify-modern .grid tr {
-        transition: background-color 0.15s ease, border-color 0.15s ease,
-            color 0.15s ease, box-shadow 0.15s ease !important;
-    }
-}
-
-
