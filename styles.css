@@ -496,3 +496,74 @@ body.tr-beautify-modern.tr-beautify-radius-caseview .change-container {
     border-radius: 12px !important;
     overflow: hidden !important;
 }
+
+/* ШАГ 5. РЕЖИМ РЕДАКТИРОВАНИЯ (separated steps, таблица
+   #custom_steps_separated_table) — та же обработка, что и при просмотре.
+   Отличия структуры: бейдж номера — .step-no-inner внутри td.step-no,
+   контент в одной ячейке td.step-content, caption-строк нет.
+
+   5.1. Правый край карточек: нативная полоса border-right 10px #242424
+   (цвет = фон страницы) съедает дуги на правых углах и сдвигает видимый
+   край карточки внутрь — убираем ее у всех строк, иначе первая/последняя
+   строка будут шире остальных. Визуально карточка становится на 10px
+   шире, цвета не меняются */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table td.step-content {
+    border-right: none !important;
+}
+
+/* 5.2. Номер шага: как при просмотре — стоковая высота 30px, заливка
+   #1b1b1b, обводка сверху 1px #404040 (как у ячеек таблицы просмотра),
+   скругление только левых краев, ширина на всю колонку номера */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table .step-no-inner {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: 30px !important;
+    padding: 0 !important;
+    background: #1b1b1b !important;
+    border-top: 1px solid #404040 !important;
+    border-radius: 10px 0 0 10px !important;
+    line-height: 28px !important;
+    color: #f0f0f0 !important;
+}
+
+/* 5.3. Первый шаг: скругляем только правый верхний угол карточки */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:first-child td.step-content {
+    border-top-right-radius: 12px !important;
+}
+
+/* 5.4. Верхний левый угол shared-блока: первая строка блока (после
+   обычного шага или в начале таблицы). Фон полосы номера у shared-строк
+   висит на tr — делаем tr прозрачным, полосу красим на td.step-no,
+   иначе квадратный фон tr не дает радиусу сработать */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared:first-child,
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:not(.step-shared) + tr.step-shared {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared:first-child td.step-no,
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:not(.step-shared) + tr.step-shared td.step-no {
+    background-color: #191919 !important;
+    border-top-left-radius: 12px !important;
+}
+
+/* 5.5. Низ последней строки таблицы. Если строка обычная: убираем
+   нативную полосу border-bottom 10px #242424 (съедает дугу снизу) и
+   скругляем оба нижних угла на ячейке контента (левый низ карточки —
+   именно ячейка контента: колонка номера ниже бейджа прозрачна).
+   Если последняя строка shared: фон tr прозрачный, полосу красим на
+   td.step-no, левый нижний — на полосе, правый — на контенте */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child:not(.step-shared) td.step-content {
+    border-bottom: none !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-no {
+    background-color: #191919 !important;
+    border-bottom-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-content {
+    border-bottom: none !important;
+    border-bottom-right-radius: 12px !important;
+}
