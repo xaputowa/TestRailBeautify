@@ -486,12 +486,13 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     border-bottom-right-radius: 12px !important;
 }
 
-/* ШАГ 4. История изменений кейса (.change-container — блок с рамкой #404040,
-   нативный радиус всего 2px): радиус 12px, overflow: hidden режет фоны
-   внутренних блоков .change (левая колонка .change-column-properties с
-   фоном #191919) по форме контейнера. Исключаем #resultsContainer — там
-   .change-container это сетка результатов в прогонах, не страница кейса */
-body.tr-beautify-modern.tr-beautify-radius-caseview .change-container:not(#resultsContainer .change-container) {
+/* ШАГ 4. История изменений/комментарии кейса (.change-container — блок
+   с рамкой #404040, нативный радиус всего 2px): радиус 12px,
+   overflow: hidden режет фоны внутренних блоков .change (колонка
+   .change-column-properties с фоном #191919) по форме контейнера.
+   На странице кейса этот блок лежит внутри #resultsContainer, поэтому
+   никаких исключений по обёртке не делаем */
+body.tr-beautify-modern.tr-beautify-radius-caseview .change-container {
     border-radius: 12px !important;
     overflow: hidden !important;
 }
