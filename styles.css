@@ -448,6 +448,22 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     border-top-left-radius: 12px !important;
 }
 
+/* Низ shared-блока: последняя строка перед строкой caption
+   (tr.step-last-shared). Аналогично первой строке: фон tr прозрачный,
+   полоса — на td.step-index, иначе квадратный фон tr не дает радиусу
+   сработать. Левый нижний — полоса, правый нижний — ячейка ожидаемого
+   результата */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared-last {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared-last td.step-index {
+    background-color: #191919 !important;
+    border-bottom-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared-last td.step-content.hidden-vertical {
+    border-bottom-right-radius: 12px !important;
+}
+
 /* Последний шаг: скругляем низ слева и справа.
    Нюанс: у shared-шагов фон #191919 висит на самом tr (правило
    .steps .step-shared) — он красится квадратом ПОД скругленными углами
