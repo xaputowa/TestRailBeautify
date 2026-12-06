@@ -396,31 +396,32 @@ body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
 
 /* ШАГ 2. Таблица шагов (мелкими шагами) */
 
-/* Номер шага: нативная высота (24px) и заливка, обводка только по верхней
-   границе, скругление только левых краев — правая сторона прямая, примыкает
-   к блоку шага. Ширина 100% с box-sizing: border-box — бейдж растягивается
-   на всю колонку с номером, чтобы правый край вплотную прилегал к блоку
-   шага (иначе между бейджем и шагом виден фон страницы — бейдж «оторван»).
-   Радиус, padding и float задаем явно: внутри .table нативное правило
-   .table .steps .step-index-circle раздувает бейдж padding'ом 3px и
-   прижимает вправо */
+/* Номер шага: стоковая высота (30px: 24px контент + 3px padding с каждой
+   стороны) и заливка, обводка только по верхней границе — та же, что у
+   ячеек таблицы (1px #404040, правило .steps td). Скругление только левых
+   краев — правая сторона прямая, примыкает к блоку шага. Ширина 100% с
+   box-sizing: border-box — бейдж растягивается на всю колонку с номером,
+   чтобы правый край вплотную прилегал к блоку шага (иначе между бейджем
+   и шагом виден фон страницы — бейдж «оторван»). Padding 3px задаем явно:
+   внутри .table нативное правило .table .steps .step-index-circle прижимает
+   бейдж вправо через float */
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-circle {
     width: 100% !important;
     box-sizing: border-box !important;
-    height: 24px !important;
-    padding: 0 !important;
+    height: 30px !important;
+    padding: 3px !important;
     background: #1b1b1b !important;
     border: none !important;
-    border-top: 2px solid #555555 !important;
+    border-top: 1px solid #404040 !important;
     border-radius: 10px 0 0 10px !important;
     float: none !important;
     color: #f0f0f0 !important;
 }
 
-/* Цифра: рамка сверху сдвигает контент вниз на 2px — компенсируем,
-   чтобы цифра осталась по центру, как в стоке */
+/* Цифра: рамка сверху (1px) сдвигает контент вниз — компенсируем,
+   чтобы цифра осталась на стоковом месте */
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-inner {
-    margin-top: 5px !important;
+    margin-top: 6px !important;
 }
 
 /* Первый шаг: скругляем только правый верхний угол (левый верхний остается
