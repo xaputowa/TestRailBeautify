@@ -407,23 +407,4 @@ body.tr-beautify-modern ::-webkit-scrollbar-corner {
     }
 }
 
-/* --- 5.2 Подсветка строк таблицы при наведении: вместо нативного затемнения
-   до #111 — деликатное осветление строки --- */
-body.dark.tr-beautify-modern .grid tr:hover,
-body.classic.tr-beautify-modern .grid tr:hover {
-    background: #212121 !important;
-}
 
-body.modern.tr-beautify-modern .grid tr:hover,
-body.light.tr-beautify-modern .grid tr:hover {
-    background: #eef4f9 !important;
-}
-
-/* --- 5.3 Подсветка пункта дерева папок: та же голубая подложка, но мягче —
-   без рамки и с нашим радиусом пунктов (6px). Рамку не убираем, а делаем
-   прозрачной, чтобы не менять геометрию элемента --- */
-body.tr-beautify-modern #groupTree .jstree-hovered {
-    background: rgba(125, 171, 203, 0.22) !important;
-    border-color: transparent !important;
-    border-radius: 6px !important;
-}
