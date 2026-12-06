@@ -15,8 +15,7 @@ const toggles = {
   radiusTree: document.getElementById('toggleRadiusTree'),
   radiusButtons: document.getElementById('toggleRadiusButtons'),
   radiusDialogs: document.getElementById('toggleRadiusDialogs'),
-  radiusDropdowns: document.getElementById('toggleRadiusDropdowns'),
-  radiusCaseView: document.getElementById('toggleRadiusCaseView')
+  radiusDropdowns: document.getElementById('toggleRadiusDropdowns')
 };
 
 // Загружаем состояние из памяти при открытии всплывающего окна
