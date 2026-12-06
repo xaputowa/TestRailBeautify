@@ -425,3 +425,17 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:has(+ tr.step-last-shared) td.step-content.hidden-vertical {
     border-bottom-right-radius: 12px !important;
 }
+
+/* Номер шага — «бублик»: вместо заливки кольцо. Внешний размер сохраняем
+   нативный (24px): 20px контент + рамка 2px с каждой стороны. Отступ текста
+   компенсируем на 2px меньше, т.к. рамка съедает 2px сверху */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-circle {
+    width: 20px !important;
+    height: 20px !important;
+    background: transparent !important;
+    border: 2px solid #376789 !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-inner {
+    margin-top: 5px !important;
+}
