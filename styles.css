@@ -397,13 +397,16 @@ body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
 /* ШАГ 2. Таблица шагов (мелкими шагами) */
 
 /* Номер шага: серая обводка, нативная заливка, скругление только левых
-   краев — правая сторона прямая, примыкает к блоку шага. Размер нативный
-   (24px): 20px контент + рамка 2px. Радиус, padding и float задаем явно:
-   внутри .table нативное правило .table .steps .step-index-circle раздувает
-   бейдж padding'ом 3px и прижимает вправо. Отступ текста на 2px меньше —
-   компенсация рамки сверху */
+   краев — правая сторона прямая, примыкает к блоку шага. Ширина 100% с
+   box-sizing: border-box — бейдж растягивается на всю колонку с номером,
+   чтобы правый край вплотную прилегал к блоку шага (иначе между бейджем
+   и шагом виден фон страницы — бейдж «оторван»). Радиус, padding и float
+   задаем явно: внутри .table нативное правило .table .steps .step-index-circle
+   раздувает бейдж padding'ом 3px и прижимает вправо. Отступ текста на 2px
+   меньше — компенсация рамки сверху */
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-circle {
-    width: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
     height: 20px !important;
     padding: 0 !important;
     background: #1b1b1b !important;
