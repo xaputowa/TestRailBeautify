@@ -592,3 +592,14 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     border-bottom: none !important;
     border-bottom-right-radius: 12px !important;
 }
+
+/* 5.7. Текстовые поля на странице кейса: textarea сливаются с фоном
+   страницы (#111111 на #242424), старая рамка #444444 почти не видна —
+   усиливаем ее до #555555 и скругляем поля на 8px (как в старой зоне
+   «Поля ввода»). Поля шагов (Step/Expected), Preconditions и Comment */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table textarea,
+body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_preconds,
+body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_testcasecomment {
+    border: 1px solid #555555 !important;
+    border-radius: 8px !important;
+}
