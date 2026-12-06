@@ -396,11 +396,11 @@ body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
 
 /* ШАГ 2. Таблица шагов (мелкими шагами) */
 
-/* Номер шага: нативная высота (24px) и заливка, без обводки, скругление
-   только левых краев — правая сторона прямая, примыкает к блоку шага.
-   Ширина 100% с box-sizing: border-box — бейдж растягивается на всю
-   колонку с номером, чтобы правый край вплотную прилегал к блоку шага
-   (иначе между бейджем и шагом виден фон страницы — бейдж «оторван»).
+/* Номер шага: нативная высота (24px) и заливка, обводка только по верхней
+   границе, скругление только левых краев — правая сторона прямая, примыкает
+   к блоку шага. Ширина 100% с box-sizing: border-box — бейдж растягивается
+   на всю колонку с номером, чтобы правый край вплотную прилегал к блоку
+   шага (иначе между бейджем и шагом виден фон страницы — бейдж «оторван»).
    Радиус, padding и float задаем явно: внутри .table нативное правило
    .table .steps .step-index-circle раздувает бейдж padding'ом 3px и
    прижимает вправо */
@@ -411,9 +411,16 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     padding: 0 !important;
     background: #1b1b1b !important;
     border: none !important;
+    border-top: 2px solid #555555 !important;
     border-radius: 10px 0 0 10px !important;
     float: none !important;
     color: #f0f0f0 !important;
+}
+
+/* Цифра: рамка сверху сдвигает контент вниз на 2px — компенсируем,
+   чтобы цифра осталась по центру, как в стоке */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-inner {
+    margin-top: 5px !important;
 }
 
 /* Первый шаг: скругляем только правый верхний угол (левый верхний остается
