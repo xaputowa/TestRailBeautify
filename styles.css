@@ -426,9 +426,10 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     border-bottom-right-radius: 12px !important;
 }
 
-/* Номер шага — квадрат со скруглением с серой обводкой. Внешний размер
-   сохраняем нативный (24px): 20px контент + рамка 2px с каждой стороны.
-   Отступ текста компенсируем на 2px меньше, т.к. рамка съедает 2px сверху.
+/* Номер шага — квадрат со скруглением с серой обводкой и нативной заливкой
+   (#1b1b1b, как задает сток внутри .table). Внешний размер сохраняем
+   нативный (24px): 20px контент + рамка 2px с каждой стороны. Отступ текста
+   компенсируем на 2px меньше, т.к. рамка съедает 2px сверху.
    Радиус, padding и float задаем явно: внутри .table нативное правило
    .table .steps .step-index-circle раздувает бейдж padding'ом 3px
    и прижимает вправо */
@@ -436,7 +437,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     width: 20px !important;
     height: 20px !important;
     padding: 0 !important;
-    background: transparent !important;
+    background: #1b1b1b !important;
     border: 2px solid #555555 !important;
     border-radius: 6px !important;
     float: none !important;
