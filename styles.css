@@ -383,3 +383,13 @@ body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
 body.tr-beautify-modern ::-webkit-scrollbar-corner {
     background: transparent !important;
 }
+
+/* --- 4.11 СТРАНИЦА ПРОСМОТРА КЕЙСА (идем сверху вниз, по одному элементу) --- */
+
+/* ШАГ 1. Блок полей кейса (Type / Priority / Estimate / References / State):
+   рамка и фон на контейнере .io-container — радиус задаем только ему.
+   overflow: hidden обрезает фон внутренней таблицы .io по форме контейнера */
+body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
