@@ -157,3 +157,449 @@ body.tr-beautify-folder-desc div.scroll-auto-inner.markdown {
     max-height: none !important;
     overflow: visible !important;
 }
+
+
+/* 4. ФИЧА: СОВРЕМЕННЫЙ СТИЛЬ (СКРУГЛЕНИЯ И МЯГКИЕ ТЕНИ)
+   ========================================================================= */
+
+/* --- 4.2 ПАНЕЛИ КНОПОК (.toolbar: content-header-toolbar, #contentToolbar и др.)
+   Рамка и фон ленты находятся на контейнере .toolbar, а кнопки лишь перекрывают
+   его фон того же цвета, поэтому скруглять нужно сам контейнер, а кнопкам у краёв
+   подгонять фон под его форму. Кнопки выровнены float'ами вправо, поэтому первая
+   в DOM кнопка — визуально правый край ленты, последняя в DOM — визуально левый.
+   Классы toolbar-button-first/last TestRail не соответствуют визуальным краям,
+   поэтому используем :first-of-type / :last-of-type по позиции в DOM */
+
+/* Корпус ленты: рамка и фон скругляются контейнером (включая левый край у Sort/Filter) */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar {
+    border-radius: 10px !important;
+}
+
+/* Визуально правая кнопка ленты: фон по форме контейнера, только справа.
+   Радиус на 1px меньше контейнера, чтобы фон не вылезал за рамку */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:first-of-type {
+    border-radius: 0 9px 9px 0 !important;
+}
+
+/* Визуально левая кнопка ленты: фон по форме контейнера, только слева */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:last-of-type {
+    border-radius: 9px 0 0 9px !important;
+}
+
+/* Лента из единственной кнопки: полные углы */
+body.tr-beautify-modern.tr-beautify-radius-toolbar .toolbar a.toolbar-button:first-of-type:last-of-type {
+    border-radius: 9px !important;
+}
+
+/* --- 4.3 ТАБЛИЦЫ (каталог кейсов, раны): скруглённый корпус ---
+   Только радиус: не меняем border-collapse/overflow, чтобы не ломать
+   вёрстку строк TestRail (копирование кейса, обрезка текста) */
+body.tr-beautify-modern.tr-beautify-radius-grid .grid {
+    border-radius: 12px !important;
+}
+
+/* Углы шапки и первого ряда под общий радиус: фон ячеек не должен вылезать за углы корпуса */
+body.tr-beautify-modern.tr-beautify-radius-grid .grid th:first-child,
+body.tr-beautify-modern.tr-beautify-radius-grid .grid tr:first-child td:first-child {
+    border-top-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-grid .grid th:last-child,
+body.tr-beautify-modern.tr-beautify-radius-grid .grid tr:first-child td:last-child {
+    border-top-right-radius: 12px !important;
+}
+
+/* Блочные обёртки таблиц в теме имеют радиус 4px — наращиваем */
+body.tr-beautify-modern.tr-beautify-radius-grid .grid-frame {
+    border-radius: 12px !important;
+}
+
+/* Углы контейнера дерева под общий радиус */
+body.tr-beautify-modern.tr-beautify-radius-tree #groupTreeContainer {
+    border-radius: 12px !important;
+}
+
+/* Ссылки внутри строк таблиц */
+body.tr-beautify-modern.tr-beautify-radius-grid .grid a,
+body.tr-beautify-modern.tr-beautify-radius-grid .caseRow a,
+body.tr-beautify-modern.tr-beautify-radius-grid .groupLink {
+    border-radius: 6px !important;
+}
+
+/* --- 4.4 САЙДБАР (дерево папок) --- */
+body.tr-beautify-modern.tr-beautify-radius-tree #groupTree a {
+    border-radius: 6px !important;
+}
+
+/* --- 4.5 КНОПКИ (в том числе в диалогах, "Add Test Case" и кнопки сайдбара) --- */
+body.tr-beautify-modern.tr-beautify-radius-buttons .button,
+body.tr-beautify-modern.tr-beautify-radius-buttons .button-small,
+body.tr-beautify-modern.tr-beautify-radius-buttons button,
+body.tr-beautify-modern.tr-beautify-radius-buttons input[type="button"],
+body.tr-beautify-modern.tr-beautify-radius-buttons input[type="submit"] {
+    border-radius: 10px !important;
+    background-clip: padding-box !important;
+}
+
+/* --- 4.5.1 КНОПКИ САЙДБАРА ("Add Test Case" и др.)
+   Фон этих кнопок — SVG-картинка TestRail со своей формой углов, поэтому
+   поверхность рисуем средствами CSS: фон + иконка "+" через ::before.
+   Так радиус гарантированно применяется ко всем четырём углам */
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button,
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button-disabled {
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    height: 33px !important;
+    padding: 0 12px !important;
+    margin-bottom: 10px !important;
+    border-radius: 10px !important;
+    background: #f0f0f0 !important;
+    color: #202020 !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button::before {
+    content: "+" !important;
+    flex-shrink: 0 !important;
+    margin-right: 7px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    color: #202020 !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button:hover {
+    background: #e2e2e2 !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-buttons .sidebar-button-disabled {
+    color: #707070 !important;
+    cursor: not-allowed !important;
+}
+
+/* --- 4.7 ДИАЛОГОВЫЕ ОКНА --- */
+/* Радиус задаётся только контейнеру: заголовок и футер обрезаются его
+   overflow: hidden. Отдельный радиус на .dialog-title даёт вторую кривую
+   и артефакт двойного скругления по углам */
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Шапка, тело и футер: у них есть собственные нативные радиусы TestRail — из-за них
+   на стыках в углах просвечивает фон контейнера («скругление, а за ним фон»).
+   Единственный источник скругления — контейнер .dialog, который обрезает всё
+   содержимое своим overflow: hidden */
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-title,
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-body,
+body.tr-beautify-modern.tr-beautify-radius-dialogs .dialog-buttons-highlighted {
+    border-radius: 0 !important;
+}
+
+/* --- 4.8 ВЫПАДАЮЩИЕ МЕНЮ (dropdown) --- */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Пункты меню: скругляем зону подсветки при наведении */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu a,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped a {
+    border-radius: 10px !important;
+}
+
+/* Пузырь фильтра кейсов (#filterCasesBubble и др. .filter-bubble) —
+   открывается из тулбара, стилизуем как дропдаун */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .filter-bubble {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Пузырь-превью по ссылке-референсу (.integration-bubble) и окно оценки (.estimate-bubble) */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .estimate-bubble {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble-header,
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble-error-header {
+    border-radius: 9px 9px 0 0 !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .integration-bubble-footer {
+    border-radius: 0 0 9px 9px !important;
+}
+
+/* Маленькие иконочные кнопки (OK / Cancel в дропдаунах и инлайн-формах):
+   радиус мельче основных кнопок, чтобы не превращать их в пилюли */
+body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-accept,
+body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-cancel,
+body.tr-beautify-modern.tr-beautify-radius-buttons .icon-button-close,
+body.tr-beautify-modern.tr-beautify-radius-buttons .form-inline .cancel {
+    border-radius: 6px !important;
+    background-clip: padding-box !important;
+}
+
+/* --- 4.9 ТЁМНАЯ ТЕМА: глубже тени для контраста --- */
+body.dark.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.dark.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu,
+body.dark.tr-beautify-modern.tr-beautify-radius-dropdowns .dropdown-menu-grouped {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* --- 4.10 СКРОЛЛБАРЫ: тонкие, скруглённый ползунок, прозрачная дорожка --- */
+body.tr-beautify-modern {
+    scrollbar-width: thin !important;
+    scrollbar-color: #4a4a4a transparent !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-thumb {
+    background: #4a4a4a !important;
+    border-radius: 6px !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
+    background: #606060 !important;
+    background-clip: padding-box !important;
+}
+
+body.tr-beautify-modern ::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+/* --- 4.11 СТРАНИЦА ПРОСМОТРА КЕЙСА (идем сверху вниз, по одному элементу) --- */
+
+/* ШАГ 1. Блок полей кейса (Type / Priority / Estimate / References / State):
+   рамка и фон на контейнере .io-container — радиус задаем только ему.
+   overflow: hidden обрезает фон внутренней таблицы .io по форме контейнера */
+body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+/* ШАГ 2. Таблица шагов (мелкими шагами) */
+
+/* Номер шага: стоковая высота (30px: 24px контент + 3px padding с каждой
+   стороны) и заливка, обводка только по верхней границе — та же, что у
+   ячеек таблицы (1px #404040, правило .steps td). Скругление только левых
+   краев — правая сторона прямая, примыкает к блоку шага. Ширина 100% с
+   box-sizing: border-box — бейдж растягивается на всю колонку с номером,
+   чтобы правый край вплотную прилегал к блоку шага (иначе между бейджем
+   и шагом виден фон страницы — бейдж «оторван»). Padding 3px задаем явно:
+   внутри .table нативное правило .table .steps .step-index-circle прижимает
+   бейдж вправо через float */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-circle {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: 30px !important;
+    padding: 3px !important;
+    background: #1b1b1b !important;
+    border: none !important;
+    border-top: 1px solid #404040 !important;
+    border-radius: 10px 0 0 10px !important;
+    float: none !important;
+    color: #f0f0f0 !important;
+}
+
+/* Цифра: рамка сверху (1px) сдвигает контент вниз — компенсируем,
+   чтобы цифра осталась на стоковом месте */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) .step-index-inner {
+    margin-top: 6px !important;
+}
+
+/* Первый шаг: скругляем только правый верхний угол (левый верхний остается
+   прямым, чтобы не спорить с номером шага) */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td.step-content.hidden-vertical {
+    border-top-right-radius: 12px !important;
+}
+
+/* Shared-блок: верхний левый угол. У первой строки shared-блока (после
+   обычного шага, после строки caption или в начале таблицы) фон полосы
+   индексной колонки висит на tr (.steps .step-shared) — он красится
+   квадратом и не clipается радиусом. Делаем фон tr прозрачным, а полосу
+   красим напрямую на td.step-index — визуально то же самое, но радиус
+   работает (режет и фон, и полосу border-top 10px #191919) */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared:first-child,
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:not(.step-shared) + tr.step-shared,
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared + tr.step-shared {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared:first-child td.step-index,
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:not(.step-shared) + tr.step-shared td.step-index,
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared + tr.step-shared td.step-index {
+    background-color: #191919 !important;
+    border-top-left-radius: 12px !important;
+}
+
+/* Строка caption (tr.step-last-shared, иконка + ссылка на shared step):
+   скругляем только нижние углы — верх строки примыкает к блоку шага выше.
+   Нативная полоса border-bottom 10px #242424 съедает дугу (цвет полосы
+   совпадает с фоном страницы, и радиус проводит кривую в невидимой зоне,
+   ниже фона #191919) — убираем ее, тогда фон доставает до низа и дуга
+   видима. Левый нижний угол caption визуально закрывает полосу индексной
+   колонки блока выше */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared td {
+    border-bottom: none !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+/* Последний шаг: скругляем низ слева и справа.
+   Нюанс: у shared-шагов фон #191919 висит на самом tr (правило
+   .steps .step-shared) — он красится квадратом ПОД скругленными углами
+   ячеек и радиус не видно. Поэтому у последней shared-строки фон tr
+   делаем прозрачным, а ячейки красим напрямую (визуально то же самое,
+   но радиус начинает работать). Левый нижний угол: у shared-строки
+   левый край блока — индексная колонка (она в стоке закрашена фоном tr),
+   у обычной — ячейка описания (индексная колонка прозрачна). Правый
+   нижний — ячейка ожидаемого результата */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child.step-shared {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child.step-shared td {
+    background-color: #191919 !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child.step-shared td.step-index {
+    border-bottom-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child:not(.step-shared) td.step-content:not(.hidden-vertical) {
+    border-bottom-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td.step-content.hidden-vertical {
+    border-bottom-right-radius: 12px !important;
+}
+
+/* ШАГ 4. История изменений/комментарии кейса (.change-container — блок
+   с рамкой #404040, нативный радиус всего 2px): радиус 12px,
+   overflow: hidden режет фоны внутренних блоков .change (колонка
+   .change-column-properties с фоном #191919) по форме контейнера.
+   На странице кейса этот блок лежит внутри #resultsContainer, поэтому
+   никаких исключений по обёртке не делаем */
+body.tr-beautify-modern.tr-beautify-radius-caseview .change-container {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+/* ШАГ 5. РЕЖИМ РЕДАКТИРОВАНИЯ (separated steps, таблица
+   #custom_steps_separated_table) — та же обработка, что и при просмотре.
+   Отличия структуры: бейдж номера — .step-no-inner внутри td.step-no,
+   контент в одной ячейке td.step-content, caption-строк нет.
+
+   5.1. Правый край карточек: нативная полоса border-right 10px #242424
+   (цвет = фон страницы) съедает дуги на правых углах и сдвигает видимый
+   край карточки внутрь — убираем ее у всех строк, иначе первая/последняя
+   строка будут шире остальных. Визуально карточка становится на 10px
+   шире, цвета не меняются */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table td.step-content {
+    border-right: none !important;
+}
+
+/* 5.2. Номер шага: как при просмотре — стоковая высота 30px, заливка
+   #1b1b1b, обводка сверху 1px #404040 (как у ячеек таблицы просмотра),
+   скругление только левых краев, ширина на всю колонку номера */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table .step-no-inner {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: 30px !important;
+    padding: 0 !important;
+    background: #1b1b1b !important;
+    border-top: 1px solid #404040 !important;
+    border-radius: 10px 0 0 10px !important;
+    line-height: 28px !important;
+    color: #f0f0f0 !important;
+}
+
+/* 5.3. Первый шаг: скругляем только правый верхний угол карточки.
+   Для обычной (not-shared) первой строки дуга переносится на ::before из 5.5
+   (фон карточки живет там), здесь дуга нужна для shared-первой строки */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:first-child td.step-content {
+    border-top-right-radius: 12px !important;
+}
+
+/* 5.4. Верхний левый угол shared-блока: первая строка блока (после
+   обычного шага или в начале таблицы). Фон полосы номера у shared-строк
+   висит на tr — делаем tr прозрачным, полосу красим на td.step-no,
+   иначе квадратный фон tr не дает радиусу сработать */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared:first-child,
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:not(.step-shared) + tr.step-shared {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared:first-child td.step-no,
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:not(.step-shared) + tr.step-shared td.step-no {
+    background-color: #191919 !important;
+    border-top-left-radius: 12px !important;
+}
+
+/* 5.5. Низ каждого обычного (not-shared) шага — карточки отдельные,
+   скругляем оба нижних угла каждой. Фон карточки висит на td.step-content,
+   а под ним родная полоса border-bottom 10px #242424 (цвет фона страницы) —
+   это разрыв между карточками. Полоса съедает дугу: фон кончается на 10px
+   выше края ячейки, и радиус на td обрезал бы дугу почти полностью. Поэтому
+   фон переносим на ::before (абсолютный слой ровно в родной геометрии фона
+   td — padding-box), дугу рисуем на нем, разрыв остается родным.
+   z-index: 0 на td — стекинг-контекст, чтобы ::before не ушел под фон
+   предков, но остался под контентом ячейки */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-container.not-shared td.step-content {
+    position: relative !important;
+    z-index: 0 !important;
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-container.not-shared td.step-content::before {
+    content: '' !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: #191919 !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+/* правый верхний угол первой обычной карточки — на том же ::before */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:first-child:not(.step-shared) td.step-content::before {
+    border-top-right-radius: 12px !important;
+}
+
+/* 5.6. Низ последней строки таблицы, если она shared: фон tr прозрачный,
+   полосу красим на td.step-no (левый нижний угол), правый нижний — на
+   контенте */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared {
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-no {
+    background-color: #191919 !important;
+    border-bottom-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-content {
+    border-bottom: none !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+/* 5.7. Текстовые поля на странице кейса: textarea сливаются с фоном
+   страницы (#111111 на #242424), старая рамка #444444 почти не видна —
+   усиливаем ее до #555555 и скругляем поля на 8px (как в старой зоне
+   «Поля ввода»). Поля шагов (Step/Expected), Preconditions и Comment */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table textarea,
+body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_preconds,
+body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_testcasecomment {
+    border: 1px solid #555555 !important;
+    border-radius: 8px !important;
+}
