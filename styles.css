@@ -383,3 +383,23 @@ body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
 body.tr-beautify-modern ::-webkit-scrollbar-corner {
     background: transparent !important;
 }
+
+/* --- 4.11 СТРАНИЦА ПРОСМОТРА КЕЙСА (панель предпросмотра и правая панель) --- */
+
+/* Панель предпросмотра кейса (#qpane) и правая панель со вложениями (#sidebar):
+   контейнеры контента — радиус на уровне таблиц */
+body.tr-beautify-modern.tr-beautify-radius-grid #qpane,
+body.tr-beautify-modern.tr-beautify-radius-grid #sidebar {
+    border-radius: 12px !important;
+}
+
+/* Область "Drop files here" (#caseDropzone) в правой панели: элемент */
+body.tr-beautify-modern.tr-beautify-radius-grid #caseDropzone {
+    border-radius: 10px !important;
+}
+
+/* Вкладки правой панели (Details / Tests & Results / Defects / History):
+   зона навигации, как элементы дерева */
+body.tr-beautify-modern.tr-beautify-radius-tree .sidebar-menu-item>a {
+    border-radius: 6px !important;
+}
