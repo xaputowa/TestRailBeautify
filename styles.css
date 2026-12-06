@@ -383,3 +383,36 @@ body.tr-beautify-modern ::-webkit-scrollbar-thumb:hover {
 body.tr-beautify-modern ::-webkit-scrollbar-corner {
     background: transparent !important;
 }
+
+/* --- 4.11 СТРАНИЦА ПРОСМОТРА КЕЙСА (блок полей и таблица шагов) --- */
+
+/* Блок полей кейса (Type / Priority / Estimate / References / ...):
+   рамка и фон на контейнере .io-container — радиус задаём только ему.
+   overflow: hidden обрезает фон внутренней таблицы .io по форме контейнера */
+body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+/* Таблица шагов (только просмотр кейса: без #stepsTable из режима edit):
+   радиус корпусу плюс углы ячеек первого и последнего ряда, чтобы фон
+   .step-content не вылезал за скругление */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) {
+    border-radius: 12px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td:first-child {
+    border-top-left-radius: 12px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:first-child td:last-child {
+    border-top-right-radius: 12px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td:first-child {
+    border-bottom-left-radius: 12px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child td:last-child {
+    border-bottom-right-radius: 12px !important;
+}
