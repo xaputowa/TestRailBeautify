@@ -426,6 +426,24 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     border-bottom-right-radius: 12px !important;
 }
 
+/* Подпись shared step (иконка + ссылка на shared step после группы шагов):
+   скругляем как отдельную карточку и убираем нативную полосу
+   border-bottom 10px #242424, которая тянется на всю ширину таблицы
+   и выглядит рамкой, торчащей за пределы скруглённых блоков */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared > td {
+    border-radius: 12px !important;
+    border-bottom: 0 !important;
+}
+
+/* Группа шагов после подписи — новый блок: скругляем верхние углы */
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared + tr td.step-content:not(.hidden-vertical) {
+    border-top-left-radius: 12px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared + tr td.step-content.hidden-vertical {
+    border-top-right-radius: 12px !important;
+}
+
 /* Номер шага — квадрат со скруглением с серой обводкой и нативной заливкой
    (#1b1b1b, как задает сток внутри .table). Внешний размер сохраняем
    нативный (24px): 20px контент + рамка 2px с каждой стороны. Отступ текста
