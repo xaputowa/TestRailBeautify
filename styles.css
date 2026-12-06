@@ -439,7 +439,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     padding: 0 !important;
     background: #1b1b1b !important;
     border: 2px solid #555555 !important;
-    border-radius: 6px !important;
+    border-radius: 10px !important;
     float: none !important;
     color: #f0f0f0 !important;
 }
