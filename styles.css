@@ -519,7 +519,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     box-sizing: border-box !important;
     height: 30px !important;
     padding: 0 !important;
-    background: #1b1b1b !important;
+    background: #191919 !important;
     border-top: 1px solid #404040 !important;
     border-radius: 10px 0 0 10px !important;
     line-height: 28px !important;
@@ -549,7 +549,9 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
 
 /* 5.5. Каждая обычная (not-shared) карточка в edit — отдельная, скругляем
    у каждой оба нижних угла и правый верхний (левый верх скругляет бейдж
-   номера). Фон карточки висит на td.step-content,
+   номера) и добавляем верхнюю границу 1px #404040 — ту же, что у бейджа,
+   чтобы линия шла по всему верху карточки без разрыва. Фон карточки
+   висит на td.step-content,
    а под ним родная полоса border-bottom 10px #242424 (цвет фона страницы) —
    это разрыв между карточками. Полоса съедает дугу: фон кончается на 10px
    выше края ячейки, и радиус на td обрезал бы дугу почти полностью. Поэтому
@@ -575,6 +577,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     right: 0 !important;
     bottom: 0 !important;
     background: #191919 !important;
+    border-top: 1px solid #404040 !important;
     border-top-right-radius: 12px !important;
     border-bottom-left-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
