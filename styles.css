@@ -587,6 +587,17 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     border-top-left-radius: 12px !important;
 }
 
+/* 5.4.1. Верхний правый угол shared-блока — первая строка блока (те же два
+   случая, что в 5.4; caption-строка класса step-last-shared не имеет класса
+   step-shared, поэтому сосед-селектор покрывает и переход после caption).
+   Радиус на самом td: нативная полоса border-top 10px #191919 того же цвета,
+   что и фон строки, поэтому дуга бокса проходит через полосу чисто —
+   в отличие от caption-строки (5.6.2), где полоса была цветом фона страницы */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared:first-child td.step-content,
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:not(.step-shared) + tr.step-shared td.step-content {
+    border-top-right-radius: 12px !important;
+}
+
 /* 5.5. Каждая обычная (not-shared) карточка в edit — отдельная, скругляем
    у каждой оба нижних угла и правый верхний (левый верх скругляет бейдж
    номера) и добавляем верхнюю границу 1px #404040 — ту же, что у бейджа,
