@@ -345,16 +345,16 @@ body.tr-beautify-modern.tr-beautify-radius-buttons .form-inline .cancel {
 
 /* --- 4.8.1 Chosen-списки (выпадающие списки форм, в т.ч. в edit кейса)
    Закрытый контрол (.chzn-single) — радиус полей 8px; раскрытая панель
-   (.chzn-drop) раскрывается вниз, скругляем нижние углы на 10px (верх
-   прилегает к контролу). Пункты списка и подсветка (.highlighted — и ховер,
-   и выбор с клавиатуры): строки списка низкие (~23px), радиус 6px.
+   (.chzn-drop) — плавающая карточка радиусом 10px со всех углов. Пункты
+   списка и подсветка (.highlighted — и ховер, и выбор с клавиатуры):
+   строки списка низкие (~23px), радиус 6px.
    Мульти-выбор: рамка .chzn-choices 8px, «плюшки» выбранных значений 6px */
 body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container-single .chzn-single {
     border-radius: 8px !important;
 }
 
 body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container .chzn-drop {
-    border-radius: 0 0 10px 10px !important;
+    border-radius: 10px !important;
 }
 
 body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container-single .chzn-search input {
@@ -660,10 +660,56 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table#custom_steps_separated
     border-bottom: 10px solid #242424 !important;
 }
 
-/* 5.7. Текстовые поля на странице кейса: textarea сливаются с фоном
+/* 5.6.2. Низ shared-блока (та же caption-строка): красим как обычные карточки (5.5).
+   Радиус 12px из правила просмотра живет на ГРАНИЦЕ бокса td, а после 5.6.1
+   нижние 10px бокса заняты полосой-зазором — видимая часть дуги срезается
+   полосой и угол выглядит сплющенным (неравномерное скругление). Убираем фон
+   с td и переносим его на ::before: псевдоэлемент живет в padding-box (над
+   полосой), его дуга 12px видна целиком, полоса остается границей td.
+   display: block обязателен — старый блок tr-beautify-steps глушит псевдоэлементы */
+body.tr-beautify-modern.tr-beautify-radius-caseview table#custom_steps_separated_table tbody tr.step-last-shared:not(:last-child) td {
+    position: relative !important;
+    z-index: 0 !important;
+    background: transparent !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table#custom_steps_separated_table tbody tr.step-last-shared:not(:last-child) td::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: var(--trb-step-bg) !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+/* --- 6. ПОЛЯ ВВОДА (form-control: Title, Estimate, References, текстовые
+   поля шагов, кастомные поля). Скругление 8px + внутренний отступ текста
+   10px по горизонтали, чтобы радиус не резал первый/последний символ.
+   box-sizing: border-box — у нативных полей его нет, и без него padding
+   увеличивал бы ширину/высоту полей с фиксированными размерами.
+   Мелкие служебные поля (smallest/small/tiny) не трогаем: радиус 8px
+   превращает их в пилюли, а отступ съедает их крошечную ширину.
+   Без зонального тогла — как скроллбары, общая часть современного стиля */
+body.tr-beautify-modern .form-control:not(.form-control-smallest):not(.form-control-small):not(.form-control-tiny) {
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+}
+
+body.tr-beautify-modern input.form-control:not(.form-control-smallest):not(.form-control-small):not(.form-control-tiny) {
+    padding: 0 10px !important;
+}
+
+body.tr-beautify-modern textarea.form-control {
+    padding: 5px 10px !important;
+} textarea сливаются с фоном
    страницы (#111111 на #242424), старая рамка #444444 почти не видна —
    усиливаем ее до #555555 и скругляем поля на 8px (как в старой зоне
-   «Поля ввода»). Поля шагов (Step/Expected), Preconditions и Comment */
+   «Поля ввода»). Поля шагов (Step/Expected), Preconditions и Comment.
+   Скругление и отступы полей — общее правило в разделе 6 */
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table textarea,
 body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_preconds,
 body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_testcasecomment {
