@@ -8,7 +8,15 @@ const toggles = {
   folderDesc: document.getElementById('toggleFolderDesc'),
   caseTitles: document.getElementById('toggleCaseTitles'),
   treeTitles: document.getElementById('toggleTreeTitles'),
-  editMode: document.getElementById('toggleEditMode')
+  editMode: document.getElementById('toggleEditMode'),
+  modernStyle: document.getElementById('toggleModernStyle'),
+  radiusToolbar: document.getElementById('toggleRadiusToolbar'),
+  radiusGrid: document.getElementById('toggleRadiusGrid'),
+  radiusTree: document.getElementById('toggleRadiusTree'),
+  radiusButtons: document.getElementById('toggleRadiusButtons'),
+  radiusDialogs: document.getElementById('toggleRadiusDialogs'),
+  radiusDropdowns: document.getElementById('toggleRadiusDropdowns'),
+  radiusCaseView: document.getElementById('toggleRadiusCaseView')
 };
 
 // Загружаем состояние из памяти при открытии всплывающего окна
