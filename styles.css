@@ -343,6 +343,36 @@ body.tr-beautify-modern.tr-beautify-radius-buttons .form-inline .cancel {
     background-clip: padding-box !important;
 }
 
+/* --- 4.8.1 Chosen-списки (выпадающие списки форм, в т.ч. в edit кейса)
+   Закрытый контрол (.chzn-single) — радиус полей 8px; раскрытая панель
+   (.chzn-drop) раскрывается вниз, скругляем нижние углы на 10px (верх
+   прилегает к контролу). Пункты списка и подсветка (.highlighted — и ховер,
+   и выбор с клавиатуры): строки списка низкие (~23px), радиус 6px.
+   Мульти-выбор: рамка .chzn-choices 8px, «плюшки» выбранных значений 6px */
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container-single .chzn-single {
+    border-radius: 8px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container .chzn-drop {
+    border-radius: 0 0 10px 10px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container-single .chzn-search input {
+    border-radius: 6px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container .chzn-results .highlighted {
+    border-radius: 6px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container-multi .chzn-choices {
+    border-radius: 8px !important;
+}
+
+body.tr-beautify-modern.tr-beautify-radius-dropdowns .chzn-container-multi .chzn-choices .search-choice {
+    border-radius: 6px !important;
+}
+
 /* --- 4.9 ТЁМНАЯ ТЕМА: глубже тени для контраста --- */
 body.dark.tr-beautify-modern.tr-beautify-radius-dialogs .dialog {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
@@ -614,6 +644,16 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-content {
     border-bottom: none !important;
     border-bottom-right-radius: 12px !important;
+}
+
+/* 5.6.1. Отступ после shared-блока: у обычных (not-shared) карточек разрыв снизу
+   делает нативная полоса border-bottom 10px #242424 (цвет фона страницы), а у
+   shared-строк нативная полоса снизу отсутствует — блок прилипает к следующей
+   карточке без зазора. Добавляем такую же полосу 10px #242424 обеим ячейкам
+   последней строки каждого shared-блока. Исключение tr:last-child — если блок
+   завершает таблицу, зазор не нужен (низ блока скругляет правило 5.6) */
+body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared-last:not(:last-child) td {
+    border-bottom: 10px solid #242424 !important;
 }
 
 /* 5.7. Текстовые поля на странице кейса: textarea сливаются с фоном
