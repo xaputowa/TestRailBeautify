@@ -416,11 +416,43 @@ body.tr-beautify-modern ::-webkit-scrollbar-corner {
 
 /* --- 4.11 СТРАНИЦА ПРОСМОТРА КЕЙСА (идем сверху вниз, по одному элементу) --- */
 
-/* Единый цвет фона карточки шага: один источник и для бейджа номера, и для
-   карточки (просмотр и edit) — шов между ними исключен по построению.
-   При адаптации к другой теме меняется только значение переменной */
-body.tr-beautify-modern.tr-beautify-radius-caseview {
+/* --- 4.11.0 ПЕРЕМЕННЫЕ ТЕМ. Детект темы — по классам body TestRail:
+   dark / modern (СВЕТЛАЯ тема) / classic. Значения по умолчанию — тёмная тема.
+   --trb-step-bg: фон карточки шага (один источник для бейджа номера и карточки —
+       шов между ними исключен по построению); в native-темах это цвет .step-shared
+   --trb-gap-bg: цвет полос-зазоров 10px (в каждой теме = фон страницы:
+       dark #242424, modern #eaf1f7, classic #fff)
+   --trb-border: цвет 1px-линий (обводка бейджа сверху, верх карточек)
+   --trb-step-fg: цвет цифры номера шага
+   --trb-field-border: рамка текстовых полей в edit (значения согласованы со
+       старой зоной «Режим редактирования», секция 2) */
+body.tr-beautify-modern {
     --trb-step-bg: #191919;
+    --trb-gap-bg: #242424;
+    --trb-border: #404040;
+    --trb-step-fg: #f0f0f0;
+    --trb-field-border: #555555;
+}
+
+/* Светлая тема TestRail (body.modern): shared-блок #d2e2ed, зазор = фон
+   страницы #eaf1f7, линии #aecade, текст на светлом фоне темный */
+body.tr-beautify-modern.modern {
+    --trb-step-bg: #d2e2ed;
+    --trb-gap-bg: #eaf1f7;
+    --trb-border: #aecade;
+    --trb-step-fg: #202020;
+    --trb-field-border: #cbd5e1;
+}
+
+/* Классическая тема TestRail (body.classic): shared-блок #e0e0e0 (в .steps
+   таблицах у него же цвет полосы border-top — дуга не съедается), зазор =
+   белый фон страницы, линии #d1e6fd, текст темный */
+body.tr-beautify-modern.classic {
+    --trb-step-bg: #e0e0e0;
+    --trb-gap-bg: #ffffff;
+    --trb-border: #d1e6fd;
+    --trb-step-fg: #202020;
+    --trb-field-border: #b0bec5;
 }
 
 /* ШАГ 1. Блок полей кейса (Type / Priority / Estimate / References / State):
@@ -451,10 +483,10 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     padding: 3px !important;
     background: var(--trb-step-bg) !important;
     border: none !important;
-    border-top: 1px solid #404040 !important;
+    border-top: 1px solid var(--trb-border) !important;
     border-radius: 10px 0 0 10px !important;
     float: none !important;
-    color: #f0f0f0 !important;
+    color: var(--trb-step-fg) !important;
 }
 
 /* Цифра: рамка сверху (1px) сдвигает контент вниз — компенсируем,
@@ -565,10 +597,10 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     height: 30px !important;
     padding: 0 !important;
     background: var(--trb-step-bg) !important;
-    border-top: 1px solid #404040 !important;
+    border-top: 1px solid var(--trb-border) !important;
     border-radius: 10px 0 0 10px !important;
     line-height: 28px !important;
-    color: #f0f0f0 !important;
+    color: var(--trb-step-fg) !important;
 }
 
 /* 5.3. Первый шаг: скругляем только правый верхний угол карточки.
@@ -641,7 +673,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     right: 0 !important;
     bottom: 0 !important;
     background: var(--trb-step-bg) !important;
-    border-top: 1px solid #404040 !important;
+    border-top: 1px solid var(--trb-border) !important;
     border-top-right-radius: 12px !important;
     border-bottom-left-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
@@ -673,7 +705,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
    table.steps:not(#stepsTable) tr.step-last-shared td (border-bottom: none)
    подходит и к edit-таблице, и без table+tbody оно специфичнее и глушит полосу */
 body.tr-beautify-modern.tr-beautify-radius-caseview table#custom_steps_separated_table tbody tr.step-last-shared:not(:last-child) td {
-    border-bottom: 10px solid #242424 !important;
+    border-bottom: 10px solid var(--trb-gap-bg) !important;
 }
 
 /* 5.6.2. Низ shared-блока (та же caption-строка): красим как обычные карточки (5.5).
@@ -729,6 +761,6 @@ body.tr-beautify-modern textarea.form-control {
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table textarea,
 body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_preconds,
 body.tr-beautify-modern.tr-beautify-radius-caseview textarea#custom_testcasecomment {
-    border: 1px solid #555555 !important;
+    border: 1px solid var(--trb-field-border) !important;
     border-radius: 8px !important;
 }
