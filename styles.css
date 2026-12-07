@@ -571,11 +571,19 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
    ::before/::after ячеек через display: none !important (его специфичность
    ниже, но display у нас не был задан — и слой не рисовался).
    z-index: 0 на td — стекинг-контекст, чтобы ::before не ушел под фон
-   предков, но остался под контентом ячейки */
+   предков, но остался под контентом ячейки.
+
+   box-shadow: none глушит старую линию body.tr-beautify-steps
+   (inset 0 1px 0 0 #404040): у not-shared строк td квадратный, и прямая
+   тень проходит НАД дугой ::before до самого края ячейки — у угла
+   торчит горизонтальный отрезок линии поверх фона-разрыва (на первом
+   шаге его не видно, потому что 5.3 скругляет сам td и тень следует
+   дуге). Верхнюю линию здесь рисует border-top самого ::before */
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-container.not-shared td.step-content {
     position: relative !important;
     z-index: 0 !important;
     background: transparent !important;
+    box-shadow: none !important;
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-container.not-shared td.step-content::before {
     content: '' !important;
