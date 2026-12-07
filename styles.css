@@ -554,6 +554,9 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
    выше края ячейки, и радиус на td обрезал бы дугу почти полностью. Поэтому
    фон переносим на ::before (абсолютный слой ровно в родной геометрии фона
    td — padding-box), дугу рисуем на нем, разрыв остается родным.
+   display: block обязателен: старый блок tr-beautify-steps глушит все
+   ::before/::after ячеек через display: none !important (его специфичность
+   ниже, но display у нас не был задан — и слой не рисовался).
    z-index: 0 на td — стекинг-контекст, чтобы ::before не ушел под фон
    предков, но остался под контентом ячейки */
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-container.not-shared td.step-content {
@@ -563,6 +566,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-container.not-shared td.step-content::before {
     content: '' !important;
+    display: block !important;
     position: absolute !important;
     z-index: -1 !important;
     top: 0 !important;
