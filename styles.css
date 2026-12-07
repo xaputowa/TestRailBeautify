@@ -386,12 +386,21 @@ body.tr-beautify-modern ::-webkit-scrollbar-corner {
 
 /* --- 4.11 СТРАНИЦА ПРОСМОТРА КЕЙСА (идем сверху вниз, по одному элементу) --- */
 
+/* Единый цвет фона карточки шага: один источник и для бейджа номера, и для
+   карточки (просмотр и edit) — шов между ними исключен по построению.
+   При адаптации к другой теме меняется только значение переменной */
+body.tr-beautify-modern.tr-beautify-radius-caseview {
+    --trb-step-bg: #191919;
+}
+
 /* ШАГ 1. Блок полей кейса (Type / Priority / Estimate / References / State):
    рамка и фон на контейнере .io-container — радиус задаем только ему.
-   overflow: hidden обрезает фон внутренней таблицы .io по форме контейнера */
+   Внутренняя таблица .io имеет тот же фон #191919, что и контейнер, поэтому
+   скругление углов видно и без обрезки. overflow ДОЛЖЕН быть visible:
+   с hidden выпадающие списки (Chosen) в edit обрезаются рамкой контейнера */
 body.tr-beautify-modern.tr-beautify-radius-caseview .io-container {
     border-radius: 12px !important;
-    overflow: hidden !important;
+    overflow: visible !important;
 }
 
 /* ШАГ 2. Таблица шагов (мелкими шагами) */
@@ -410,7 +419,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     box-sizing: border-box !important;
     height: 30px !important;
     padding: 3px !important;
-    background: #1b1b1b !important;
+    background: var(--trb-step-bg) !important;
     border: none !important;
     border-top: 1px solid #404040 !important;
     border-radius: 10px 0 0 10px !important;
@@ -444,7 +453,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-shared:first-child td.step-index,
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:not(.step-shared) + tr.step-shared td.step-index,
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared + tr.step-shared td.step-index {
-    background-color: #191919 !important;
+    background-color: var(--trb-step-bg) !important;
     border-top-left-radius: 12px !important;
 }
 
@@ -474,7 +483,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
     background: transparent !important;
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child.step-shared td {
-    background-color: #191919 !important;
+    background-color: var(--trb-step-bg) !important;
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr:last-child.step-shared td.step-index {
     border-bottom-left-radius: 12px !important;
@@ -511,15 +520,16 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     border-right: none !important;
 }
 
-/* 5.2. Номер шага: как при просмотре — стоковая высота 30px, заливка
-   #1b1b1b, обводка сверху 1px #404040 (как у ячеек таблицы просмотра),
+/* 5.2. Номер шага: как при просмотре — стоковая высота 30px, заливка — цвет
+   карточки шага (--trb-step-bg), обводка сверху 1px #404040 (как у ячеек
+   таблицы просмотра),
    скругление только левых краев, ширина на всю колонку номера */
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table .step-no-inner {
     width: 100% !important;
     box-sizing: border-box !important;
     height: 30px !important;
     padding: 0 !important;
-    background: #191919 !important;
+    background: var(--trb-step-bg) !important;
     border-top: 1px solid #404040 !important;
     border-radius: 10px 0 0 10px !important;
     line-height: 28px !important;
@@ -543,7 +553,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared:first-child td.step-no,
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:not(.step-shared) + tr.step-shared td.step-no {
-    background-color: #191919 !important;
+    background-color: var(--trb-step-bg) !important;
     border-top-left-radius: 12px !important;
 }
 
@@ -576,7 +586,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    background: #191919 !important;
+    background: var(--trb-step-bg) !important;
     border-top: 1px solid #404040 !important;
     border-top-right-radius: 12px !important;
     border-bottom-left-radius: 12px !important;
@@ -590,7 +600,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     background: transparent !important;
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-no {
-    background-color: #191919 !important;
+    background-color: var(--trb-step-bg) !important;
     border-bottom-left-radius: 12px !important;
 }
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:last-child.step-shared td.step-content {
