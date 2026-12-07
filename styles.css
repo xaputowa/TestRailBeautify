@@ -527,8 +527,8 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
 }
 
 /* 5.3. Первый шаг: скругляем только правый верхний угол карточки.
-   Для обычной (not-shared) первой строки дуга переносится на ::before из 5.5
-   (фон карточки живет там), здесь дуга нужна для shared-первой строки */
+   Для обычных (not-shared) строк дуга живет на ::before из 5.5, здесь
+   правило нужно для shared-первой строки (фон у нее на td) */
 body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:first-child td.step-content {
     border-top-right-radius: 12px !important;
 }
@@ -547,8 +547,9 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     border-top-left-radius: 12px !important;
 }
 
-/* 5.5. Низ каждого обычного (not-shared) шага — карточки отдельные,
-   скругляем оба нижних угла каждой. Фон карточки висит на td.step-content,
+/* 5.5. Каждая обычная (not-shared) карточка в edit — отдельная, скругляем
+   у каждой оба нижних угла и правый верхний (левый верх скругляет бейдж
+   номера). Фон карточки висит на td.step-content,
    а под ним родная полоса border-bottom 10px #242424 (цвет фона страницы) —
    это разрыв между карточками. Полоса съедает дугу: фон кончается на 10px
    выше края ячейки, и радиус на td обрезал бы дугу почти полностью. Поэтому
@@ -574,12 +575,9 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
     right: 0 !important;
     bottom: 0 !important;
     background: #191919 !important;
+    border-top-right-radius: 12px !important;
     border-bottom-left-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
-}
-/* правый верхний угол первой обычной карточки — на том же ::before */
-body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr:first-child:not(.step-shared) td.step-content::before {
-    border-top-right-radius: 12px !important;
 }
 
 /* 5.6. Низ последней строки таблицы, если она shared: фон tr прозрачный,
