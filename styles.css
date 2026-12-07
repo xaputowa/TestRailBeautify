@@ -488,19 +488,20 @@ body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable)
 }
 
 /* Строка caption (tr.step-last-shared, иконка + ссылка на shared step):
-   скругляем нижние углы ТОЛЬКО если блок завершает список шагов (caption —
-   последний ряд таблицы): у блока в середине списка скругленный низ выглядит
-   оторванным — следующий шаг идет сразу за ним. У среднего блока правило не
-   срабатывает и работает нативная полоса border-bottom 10px #242424 (зазор
-   перед следующим шагом, углы прямые). Верх caption примыкает к блоку шага
-   выше, скругляем только низ. У финального блока нативная полоса убирается:
-   она съедает дугу (цвет полосы совпадает с фоном страницы, и радиус проводит
-   кривую в невидимой зоне ниже фона #191919) — тогда фон достает до низа и
-   дуга видна. Левый нижний угол caption визуально закрывает полосу индексной
+   зазора под caption нет НИКОГДА (border-bottom none — полоса #242424 съедает
+   дугу: ее цвет совпадает с фоном страницы, и радиус проводит кривую в
+   невидимой зоне ниже фона #191919, тогда фон достает до низа и дуга видна).
+   Левый нижний угол скругляем ВСЕГДА — блок читается как карточка и слева.
+   Правый нижний угол — ТОЛЬКО если блок завершает список шагов (caption —
+   последний ряд таблицы): у блока в середине списка справа следующий шаг
+   идет сразу за ним, и скругленный правый угол выглядит оторванным.
+   Левый нижний угол caption визуально закрывает полосу индексной
    колонки блока выше */
-body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared:last-child td {
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared td {
     border-bottom: none !important;
     border-bottom-left-radius: 12px !important;
+}
+body.tr-beautify-modern.tr-beautify-radius-caseview table.steps:not(#stepsTable) tr.step-last-shared:last-child td {
     border-bottom-right-radius: 12px !important;
 }
 
@@ -669,7 +670,7 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
    на нее, а не на строку шага, иначе разрыв режет блок изнутри. Исключение
    tr:last-child — если блок завершает таблицу, зазор не нужен.
    Специфичность: table + tbody в селекторе обязательны — правило просмотра
-   table.steps:not(#stepsTable) tr.step-last-shared:last-child td (border-bottom: none)
+   table.steps:not(#stepsTable) tr.step-last-shared td (border-bottom: none)
    подходит и к edit-таблице, и без table+tbody оно специфичнее и глушит полосу */
 body.tr-beautify-modern.tr-beautify-radius-caseview table#custom_steps_separated_table tbody tr.step-last-shared:not(:last-child) td {
     border-bottom: 10px solid #242424 !important;
