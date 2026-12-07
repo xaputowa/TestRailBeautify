@@ -648,11 +648,15 @@ body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_tabl
 
 /* 5.6.1. Отступ после shared-блока: у обычных (not-shared) карточек разрыв снизу
    делает нативная полоса border-bottom 10px #242424 (цвет фона страницы), а у
-   shared-строк нативная полоса снизу отсутствует — блок прилипает к следующей
-   карточке без зазора. Добавляем такую же полосу 10px #242424 обеим ячейкам
-   последней строки каждого shared-блока. Исключение tr:last-child — если блок
-   завершает таблицу, зазор не нужен (низ блока скругляет правило 5.6) */
-body.tr-beautify-modern.tr-beautify-radius-caseview #custom_steps_separated_table tr.step-shared-last:not(:last-child) td {
+   shared-блоков снизу ничего нет — блок прилипает к следующей карточке.
+   Низ shared-блока — это caption-строка tr.step-last-shared (имя shared-шага),
+   которая идет ПОСЛЕ последней строки шагов (step-shared-last): полосу вешаем
+   на нее, а не на строку шага, иначе разрыв режет блок изнутри. Исключение
+   tr:last-child — если блок завершает таблицу, зазор не нужен.
+   Специфичность: table + tbody в селекторе обязательны — правило просмотра
+   table.steps:not(#stepsTable) tr.step-last-shared td (border-bottom: none)
+   подходит и к edit-таблице, и без table+tbody оно специфичнее и глушит полосу */
+body.tr-beautify-modern.tr-beautify-radius-caseview table#custom_steps_separated_table tbody tr.step-last-shared:not(:last-child) td {
     border-bottom: 10px solid #242424 !important;
 }
 
