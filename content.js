@@ -81,19 +81,31 @@ function isTestRailPage() {
     );
 }
 
+// Проверка адреса, заданного на странице настроек (options page).
+// В storage.local хранится массив testrailHosts — имена хостов без схемы/пути.
+// Пустой/отсутствующий список = ограничение не задано, работаем по маркерам
+// TestRail (см. выше). Если список задан — страница должна быть с одного
+// из указанных доменов (file:// и локальные страницы без хоста не пройдут — это корректно).
+function isDomainAllowed(hosts) {
+    if (!hosts || hosts.length === 0) return true;
+    return hosts.indexOf(String(location.hostname).toLowerCase()) !== -1;
+}
+
 // Функция динамического применения классов и конфигураций на тег body
 function applyFeatureClasses() {
     // Защита: классы ставим только на TestRail (см. комментарий к isTestRailPage)
     if (!isTestRailPage()) return;
 
     const radiusKeys = ['radiusToolbar', 'radiusGrid', 'radiusTree', 'radiusButtons', 'radiusDialogs', 'radiusDropdowns', 'radiusCaseView'];
-    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle'].concat(radiusKeys);
+    const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle', 'testrailHosts'].concat(radiusKeys);
     
     chrome.storage.local.get(keys, (res) => {
         if (!document.body) return;
 
-        // Главный выключатель расширения
-        const isMainActive = res.main !== false;
+        // Главный выключатель расширения: тумблер «Включить» И совпадение адреса
+        // со страницей настроек (при несовпадении домена действуем как при выключении:
+        // снимаем классы, чтобы стили не оставались после смены адреса в настройках)
+        const isMainActive = res.main !== false && isDomainAllowed(res.testrailHosts);
 
         // Если расширение выключено — полностью очищаем body и выключаем все скрипты
         if (!isMainActive) {
@@ -149,6 +161,11 @@ function init() {
         console.debug("TestRailBeautify: страница не TestRail — расширение неактивно.");
         return;
     }
+
+    // Проверка адреса из настроек происходит внутри applyFeatureClasses (асинхронно,
+    // после чтения storage), поэтому при смене адреса в настройках chrome.storage.onChanged
+    // пересчитает состояние без перезагрузки страницы — включая ВКЛЮЧЕНИЕ ранее
+    // выключенного домена
 
     // При загрузке страницы мгновенно накатываем сохраненные настройки
     applyFeatureClasses();

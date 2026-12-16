@@ -58,3 +58,9 @@ function notifyContentScript() {
     }
   });
 }
+
+// Открытие отдельной страницы настроек (адрес TestRail)
+document.getElementById('openOptions').addEventListener('click', (e) => {
+  e.preventDefault();
+  chrome.runtime.openOptionsPage();
+});

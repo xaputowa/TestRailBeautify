@@ -113,6 +113,23 @@
       pointer-events: none;
     }
 
+    /* Ссылка на страницу настроек */
+    .options-link-row {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .options-link {
+      font-size: 12px;
+      color: #376789;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .options-link:hover {
+      text-decoration: underline;
+    }
+
     /* ==========================================================================
        АВТОМАТИЧЕСКАЯ ТЕМНАЯ ТЕМА (ПРИ СИСТЕМНОЙ ТЕМНОЙ ТЕМЕ)
        ========================================================================= */
@@ -136,6 +153,12 @@
       }
       .slider {
         background-color: #444444;
+      }
+      .options-link-row {
+        border-top-color: #333333;
+      }
+      .options-link {
+        color: #5993bc;
       }
     }
   </style>
@@ -273,6 +296,11 @@
         </label>
       </div>
 
+    </div>
+
+    <!-- Ссылка на отдельную страницу настроек (адрес TestRail) -->
+    <div class="options-link-row">
+      <a href="#" id="openOptions" class="options-link">⚙ Настройки</a>
     </div>
   </div>
 
