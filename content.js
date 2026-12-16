@@ -58,8 +58,34 @@ function handleMouseOver(event) {
     }
 }
 
+// Проверка, что открытая страница — TestRail.
+// Скрипт инжектится на ВСЕ сайты (matches: <all_urls> в манифесте — TestRail бывает
+// и self-hosted на любом домене), а styles.css содержит !important-правила по общим
+// селекторам (.dialog, .dropdown-menu, .form-control, .chzn-*). Без проверки классы
+// tr-beautify-* ставились бы на body любого сайта и стили утекали на чужие страницы.
+// Главный маркер — глобальный объект App с фирменными модулями (App.Cases, App.Editor,
+// App.Dialogs, ...): определяется синхронно в <head>, поэтому к моменту DOMContentLoaded
+// уже доступен на всех страницах TestRail, включая страницу входа.
+function isTestRailPage() {
+    if (typeof window.App === 'object' && window.App !== null) {
+        const modules = ['Cases', 'Editor', 'Dialogs', 'Ajax', 'Translations', 'Sidebar', 'Plans'];
+        for (let i = 0; i < modules.length; i++) {
+            if (window.App[modules[i]]) return true;
+        }
+    }
+    // Фолбэк: фирменная маршрутизация в ссылках (index.php?/... или ЧПУ-адреса кейсов)
+    // и в action формы входа
+    return !!document.querySelector(
+        'a[href*="index.php?/"], a[href*="/cases/view/"], a[href*="/tests/view/"], '
+        + 'form[action*="index.php?/"]'
+    );
+}
+
 // Функция динамического применения классов и конфигураций на тег body
 function applyFeatureClasses() {
+    // Защита: классы ставим только на TestRail (см. комментарий к isTestRailPage)
+    if (!isTestRailPage()) return;
+
     const radiusKeys = ['radiusToolbar', 'radiusGrid', 'radiusTree', 'radiusButtons', 'radiusDialogs', 'radiusDropdowns', 'radiusCaseView'];
     const keys = ['main', 'stepsLines', 'folderDesc', 'caseTitles', 'treeTitles', 'editMode', 'modernStyle'].concat(radiusKeys);
     
@@ -115,6 +141,12 @@ function applyFeatureClasses() {
 function init() {
     if (!document.body) {
         document.addEventListener('DOMContentLoaded', init);
+        return;
+    }
+
+    // На чужих сайтах не делаем ничего: ни классов, ни слушателей
+    if (!isTestRailPage()) {
+        console.debug("TestRailBeautify: страница не TestRail — расширение неактивно.");
         return;
     }
 
